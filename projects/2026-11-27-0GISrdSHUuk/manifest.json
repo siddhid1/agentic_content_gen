@@ -1,1 +1,107 @@
-{"edits": [], "job_id": "2026-11-27-0GISrdSHUuk", "outputs": [], "segments": [{"end": "00:04:40", "label": "hook", "rank": 1, "reason": "Most visceral moment — 'surrender to it / wear your skin' is creepy, quotable, permission-giving. Stops scrollers cold, no context needed.", "start": "00:04:16", "title": "Don't balance your obsession. SURRENDER to it"}, {"end": "00:06:40", "label": "twist", "rank": 2, "reason": "Contrarian reframe: discipline isn't the starting point, it's residue of past obsession. Quotable, shareable.", "start": "00:06:21", "title": "Discipline is just leftover obsession"}, {"end": "00:00:40", "label": "hook", "rank": 3, "reason": "Core triad (discipline/motivation/obsession) in under 20s. Self-contained explainer framing the whole video.", "start": "00:00:21", "title": "Discipline vs Motivation vs Obsession — know the difference"}, {"end": "00:07:18", "label": "one-liner", "rank": 4, "reason": "Emotional payoff + title echo: 'most people never get an obsession worth anything, so if you have one, don't waste it.'", "start": "00:06:46", "title": "If you have an obsession, DON'T waste it"}, {"end": "00:02:39", "label": "story", "rank": 5, "reason": "Vivid self-contained image: work pulls you, follows you into shower/car/bed. Funny + haunting.", "start": "00:02:19", "title": "Obsession follows you into the shower"}], "source": {"duration_s": 667, "id": "0GISrdSHUuk", "path": "media/raw/0GISrdSHUuk/0GISrdSHUuk.wav", "title": "The Worst Thing A Man Can Waste", "url": "https://www.youtube.com/watch?v=0GISrdSHUuk"}, "transcripts": [{"model": "ggml-base.en.bin", "segments": 165, "srt": "media/work/2026-11-27-0GISrdSHUuk/transcript.srt", "txt": "media/work/2026-11-27-0GISrdSHUuk/transcript.txt", "vtt": "media/work/2026-11-27-0GISrdSHUuk/transcript.vtt"}]}
+{
+  "edits": [
+    {
+      "type": "crop",
+      "aspect": "9:16",
+      "strategy": "center",
+      "filter": "crop=ih*9/16:ih,scale=1080:1920"
+    },
+    {
+      "type": "encode",
+      "v": "libx264 crf20 veryfast",
+      "a": "aac 160k",
+      "flags": "faststart"
+    }
+  ],
+  "job_id": "2026-11-27-0GISrdSHUuk",
+  "outputs": [
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_01.mp4",
+      "spec": "1080x1920, h264, aac",
+      "from_section_s": "256-280",
+      "approx_duration_s": 24
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_02.mp4",
+      "spec": "1080x1920, h264, aac",
+      "from_section_s": "381-400",
+      "approx_duration_s": 19
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_03.mp4",
+      "spec": "1080x1920, h264, aac",
+      "from_section_s": "21-40",
+      "approx_duration_s": 19
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_04.mp4",
+      "spec": "1080x1920, h264, aac",
+      "from_section_s": "406-438",
+      "approx_duration_s": 32
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_05.mp4",
+      "spec": "1080x1920, h264, aac",
+      "from_section_s": "139-159",
+      "approx_duration_s": 20
+    }
+  ],
+  "segments": [
+    {
+      "end": "00:04:40",
+      "label": "hook",
+      "rank": 1,
+      "reason": "Most visceral moment \u2014 'surrender to it / wear your skin' is creepy, quotable, permission-giving. Stops scrollers cold, no context needed.",
+      "start": "00:04:16",
+      "title": "Don't balance your obsession. SURRENDER to it"
+    },
+    {
+      "end": "00:06:40",
+      "label": "twist",
+      "rank": 2,
+      "reason": "Contrarian reframe: discipline isn't the starting point, it's residue of past obsession. Quotable, shareable.",
+      "start": "00:06:21",
+      "title": "Discipline is just leftover obsession"
+    },
+    {
+      "end": "00:00:40",
+      "label": "hook",
+      "rank": 3,
+      "reason": "Core triad (discipline/motivation/obsession) in under 20s. Self-contained explainer framing the whole video.",
+      "start": "00:00:21",
+      "title": "Discipline vs Motivation vs Obsession \u2014 know the difference"
+    },
+    {
+      "end": "00:07:18",
+      "label": "one-liner",
+      "rank": 4,
+      "reason": "Emotional payoff + title echo: 'most people never get an obsession worth anything, so if you have one, don't waste it.'",
+      "start": "00:06:46",
+      "title": "If you have an obsession, DON'T waste it"
+    },
+    {
+      "end": "00:02:39",
+      "label": "story",
+      "rank": 5,
+      "reason": "Vivid self-contained image: work pulls you, follows you into shower/car/bed. Funny + haunting.",
+      "start": "00:02:19",
+      "title": "Obsession follows you into the shower"
+    }
+  ],
+  "source": {
+    "duration_s": 667,
+    "id": "0GISrdSHUuk",
+    "path": "media/raw/0GISrdSHUuk/0GISrdSHUuk.wav",
+    "title": "The Worst Thing A Man Can Waste",
+    "url": "https://www.youtube.com/watch?v=0GISrdSHUuk"
+  },
+  "transcripts": [
+    {
+      "model": "ggml-base.en.bin",
+      "segments": 165,
+      "srt": "media/work/2026-11-27-0GISrdSHUuk/transcript.srt",
+      "txt": "media/work/2026-11-27-0GISrdSHUuk/transcript.txt",
+      "vtt": "media/work/2026-11-27-0GISrdSHUuk/transcript.vtt"
+    }
+  ]
+}

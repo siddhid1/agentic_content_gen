@@ -39,7 +39,7 @@ if [[ -n "$SEGMENTS" && "$FULL" -eq 1 ]]; then
 fi
 
 mkdir -p "$OUTDIR"
-CMD=(yt-dlp --no-overwrites --write-info-json --write-subs --write-auto-subs --sub-langs "en.*")
+CMD=(yt-dlp --no-overwrites --write-info-json)
 
 if [[ "$AUDIO_ONLY" -eq 1 ]]; then
   CMD+=(-f "ba/b" --extract-audio --audio-format wav --audio-quality 0)
@@ -62,6 +62,10 @@ CMD+=("$URL")
 
 echo "+ ${CMD[*]}"
 time "${CMD[@]}"
+echo "--- subtitles (best-effort, never fatal) ---"
+yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs "en-orig.*" \
+  --no-overwrites -o "${OUTDIR}/%(id)s/%(id)s.%(ext)s" "$URL" \
+  || echo "WARNING: subs fetch failed (often HTTP 429) — continuing without them"
 echo "--- outputs ---"
 VID="$(yt-dlp --skip-download --print "%(id)s" "$URL" 2>/dev/null | head -n1 || true)"
 if [[ -n "$VID" && -d "${OUTDIR}/${VID}" ]]; then

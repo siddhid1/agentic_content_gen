@@ -112,3 +112,13 @@ Append newest last. Format per AGENTS.md.
 ## 2026-11-27 — Core logic pushed to GitHub
 - What: `git init` + hardened `.gitignore` (models/, media blobs, *.wav/mp4/vtt/srt/info.json) + push to `siddhid1/agentic_content_gen` (`main`).
 - In: AGENTS.md, `.opencode/` (extractor, analyst, 2 skills), `scripts/` × 3, `notes/` × 4, project manifests + clips.json, dir `.gitkeep`s. Out: all audio/video/models (~1.2GB stays local). Repo footprint 244K.
+
+## 2026-11-27 — 5 reel clips generated from analyst output (0GISrdSHUuk)
+- Goal: Turn analyst's 5 candidates into playable 9:16 clips.
+- Commands:
+  - `scripts/yt_segment.sh --url <url> --segments "00:04:16-00:04:40,..." ` (5 sections, video path) — first attempt died on `en` subs 429 again; fixed script to match skill (subs now best-effort + non-fatal, `en-orig` only). Re-ran OK in 3m20s.
+  - Bonus: sections came down in 4K (3840x2160), so 9:16 center crops downscale to 1080x1920 (sharp).
+  - `ffmpeg -n -i <section>.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" -c:v libx264 -crf 20 -preset veryfast -c:a aac -b:a 160k -movflags +faststart media/out/2026-11-27-0GISrdSHUuk/clip_0N.mp4` × 5 — 36s total.
+- Result: clip_01..05.mp4, all 1080x1920 h264+aac, 6–12MB. A/V durations match ≤0.03s on all five. Manifest `edits[]` + `outputs[]` filled.
+- Definition-of-done check: outputs exist and play (ffprobe OK), res/codec confirmed, A/V in sync, commands in recipes/scripts, logged here.
+- This was the first `editor`-shaped work (done inline, like extractor v1) — codify `editor` subagent + `ffmpeg-edit` skill next after one more repeat.
