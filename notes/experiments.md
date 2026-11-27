@@ -1,0 +1,110 @@
+# Experiments log
+
+Append newest last. Format per AGENTS.md.
+
+## 2026-11-27 — Environment check
+- Goal: Verify yt-dlp, ffmpeg/ffprobe versions and hwaccel availability (agenda item 1).
+- Command / approach:
+  - `yt-dlp --version`
+  - `ffmpeg -version | head -n 1`
+  - `ffprobe -version | head -n 1`
+  - `ffmpeg -hwaccels`
+  - `ffmpeg -encoders | grep -Ei "nvenc|vaapi|qsv|libx264|aac"`
+- Result (output path, duration, size, time taken):
+  - yt-dlp 2026.10.26
+  - ffmpeg n9.0.2, ffprobe n9.0.2
+  - hwaccels: vdpau cuda vaapi qsv drm opencl vulkan amf
+  - encoders present: libx264, aac, h264_nvenc, hevc_nvenc, av1_nvenc, h264_vaapi/hevc_vaapi, h264_qsv/hevc_qsv
+  - Workspace scaffolded: `media/raw|work|out/`, `scripts/`, `notes/`, `projects/`
+- What worked / what didn't:
+  - Worked: all tools present, NVENC + VAAPI + QSV compiled in.
+  - Not yet tested: actual NVENC encode (needs GPU at render time), actual download.
+- Follow-up: download one short user-provided test video with metadata + subs into `media/raw/<id>/`, then ffprobe it.
+
+## 2026-11-27 — Segment-first extractor build (skills + agent + scripts)
+- Goal: Build yt-dlp segment-first download + whisper-cpp transcription path. Full video only when necessary.
+- Command / approach:
+  - Verified `whisper-cli` (whisper.cpp 1.9.6-dev, `~/.local/bin/whisper-cli`), no models cached (`find / -name ggml*.bin` empty).
+  - Verified `yt-dlp --download-sections "*START-END"` syntax via `--help`; `--force-keyframes-at-cuts` for clean cuts.
+  - Created `.opencode/skills/yt-segment-download/SKILL.md`, `.opencode/skills/whisper-transcribe/SKILL.md`, `.opencode/agents/extractor.md` (subagent, segment-first enforcement).
+  - Created `scripts/yt_segment.sh` (refuses full without `--full --reason`), `scripts/whisper_transcribe.sh` (ffmpeg 16k mono + whisper-cli txt/srt/vtt/json).
+  - Tested: both `--help` clean; enforcement fails correctly (no-segments exit 1, full-without-reason exit 1); ffmpeg synth `sine=440:5s` → `audio16k.wav` (pcm_s16le, 16000Hz, mono) OK; whisper script correctly errors when model missing.
+- Result (output path, duration, size, time taken):
+  - Skills/agent/scripts on disk, executable, smoke-tested. No media downloaded (awaiting user URL + rights confirm).
+  - `models/` empty, gitignored (`models/*.bin`).
+- What worked / what didn't:
+  - Worked: enforcement logic, 16k normalize, missing-model guard, OpenCode discovery (both skills listed).
+  - Didn't / pending: end-to-end download + transcribe (needs URL + model download approval ~75-145MB).
+- Follow-up: user provides URL + segments (or approves full with reason); approve `tiny.en` vs `base.en` model; then run one 10-30s audio-only segment → transcribe → manifest.
+
+## 2026-11-27 — Audio-first policy + base.en model ready
+- Goal: Honor user rule — audio first on any URL, full video only on explicit instruction. Prove whisper path.
+- Command / approach:
+  - Updated `yt-segment-download/SKILL.md` + `extractor.md`: first fetch ALWAYS `--audio-only`; video only after timestamps / explicit user call.
+  - Downloaded `models/ggml-base.en.bin` (142MB, user-approved) via huggingface.
+  - Tested: synth `sine=440:5s` → ffmpeg 16k mono → `whisper-cli -m base.en -l en --output-txt/srt/vtt/json` → all 4 outputs in ~1.07s (`(upbeat music)` on tone, expected).
+- Result: whisper path proven end-to-end except real YouTube audio (awaiting URL).
+- What worked: model load 110ms, encode 765ms, 4 outputs OK.
+- Follow-up: send URL (rights confirm). I will run `scripts/yt_segment.sh --url <URL> --segments ... --audio-only` (or audio-only full if no timestamps), then transcribe + manifest. Full VIDEO only when you say so.
+
+## 2026-11-27 — FlibCSZ93gM audio-first fetch (83min podcast)
+- Goal: Audio-only full fetch for transcript path (no timestamps yet, user rule: audio first, full video only on explicit call).
+- Command / approach:
+  - `~/.local/bin/yt-dlp` user-install upgrade 2026.10.26 → 2026.11.23 (system `/usr/bin/yt-dlp` not writable; `~/.local/bin` shadows it). Old build failed n-challenge (`a.addOnDisposeCallback is not a function`) on deno+node; new build + default clients works with warning (needs `--remote-components ejs:github` for full n-solve, audio formats still listed).
+  - Metadata: `FlibCSZ93gM | Michael B. Jordan EXCLUSIVE | 1:23:03` (4983s).
+  - First attempt via `scripts/yt_segment.sh --full --audio-only` got subs (`en-orig.vtt` 825KB) then died on `en` subs HTTP 429 — no audio, no info.json (script `set -e` stopped). Lesson: subs failures are fatal in one-shot; split subs/audio or retry.
+  - Retry audio-only without subs flags worked: `-f ba/b --extract-audio --audio-format wav --write-info-json` → format 251-1 (opus 122k) → `media/raw/FlibCSZ93gM/FlibCSZ93gM.wav` 913MB, 4983s + `info.json` 1.1MB.
+- Result: `media/raw/FlibCSZ93gM/` = wav + info.json + en-orig.vtt. Normalize + `whisper-cli -m base.en -l en` launched in background → `media/work/2026-11-27-FlibCSZ93gM/`, manifest stub at `projects/2026-11-27-FlibCSZ93gM/manifest.json`.
+- What worked / didn't: worked — user pip upgrade, android-client probe, audio retry. Didn't — one-shot subs+audio (429), script needs subs-tolerant mode.
+- Follow-up: on transcribe finish — update manifest with transcript paths, propose clip candidates from transcript JSON + en-orig.vtt.
+
+## 2026-11-27 — whisper script bug: -n + -y conflict
+- Goal: First background transcribe failed instantly (help dump, no outputs).
+- Cause: `scripts/whisper_transcribe.sh` passed both `-n` and `-y` to ffmpeg → `Error, both -y and -n supplied`.
+- Fix: removed trailing `-y`, kept `-n` per repo rule. Re-runs require deleting the derived work file.
+- Relaunched: `whisper_transcribe.sh --input media/raw/FlibCSZ93gM/FlibCSZ93gM.wav --outdir media/work/2026-11-27-FlibCSZ93gM --model base.en` in background (~83min audio, expect several minutes).
+
+## 2026-11-27 — Transcribe progress logging
+- Goal: User asked for visible progress on the running 83min transcribe (it runs silent without flags).
+- Change: `scripts/whisper_transcribe.sh` now always passes whisper-cli `-pp/--print-progress` and tees output to `<outdir>/transcribe.log`. Live view: `tail -f media/work/<job>/transcribe.log`.
+- Note: the currently running job was launched before this change, so it has no live log — it will just complete and notify. Progress logging applies to the next run onward.
+
+## 2026-11-27 — 83min transcribe killed at 89%, fixed with chunking
+- Goal: Full-audio whisper run died (`Killed`) at 6.5min, reaching 01:14:20/01:23:03. System has 15GB RAM with ~12GB used — long-audio whisper decode exceeded available memory.
+- Fix: `scripts/whisper_transcribe.sh` auto-splits inputs over `--single-threshold-minutes` (default 30) into `--chunk-minutes` (default 15) pieces, transcribes sequentially, merges with new `scripts/merge_transcripts.py` (shifts srt/vtt/json timestamps by chunk offset, renumbers).
+- Validated: 40s synth forced through chunk path (1 chunk OK); 2-chunk merge with fake +30s offset — srt renumbered, timestamps/JSON offsets shifted correctly.
+- Relaunched 83min job: 4983s → 6× ~14min chunks, in background with `transcribe.log` progress.
+
+## 2026-11-27 — 0GISrdSHUuk audio-first fetch (Chris Williamson, 11:07)
+- Goal: Second URL, same rule — audio first, no video.
+- Command / approach:
+  - Metadata: `0GISrdSHUuk | The Worst Thing A Man Can Waste | 11:07 | Chris Williamson` (667s).
+  - Audio + info-json without subs flags worked first try (format 251-20, 11.63MB webm → 123MB wav).
+  - Subs best-effort separately: `en-orig.vtt` 97K OK, `en` 429 again — confirmed pattern: `en` manual subs rate-limit, `en-orig` (auto) works. Prefer `--sub-langs en-orig` first.
+  - Manifest stub at `projects/2026-11-27-0GISrdSHUuk/manifest.json`. Transcription QUEUED — 83min job still on chunk-002/6, no parallel whisper (CPU/RAM). 11min → single pass, ~1-2min, will start when current job completes.
+
+## 2026-11-27 — FlibCSZ93gM transcript done (1539 segments)
+- Result: 6 chunks transcribed + merged in 8.5min wall. `transcript.{json 385K, srt 138K, vtt 131K, txt 82K}`.
+- QA spot-check: 1539 segments, first `00:00:00,000` coherent intro, mid `00:46:00` OK, last ends `01:23:03,000` matching 4983s duration. Chunk seams clean.
+- Manifest updated with transcript paths. Started queued 0GISrdSHUuk transcribe (667s → single pass) in background.
+
+## 2026-11-27 — 0GISrdSHUuk transcript done (165 segments)
+- Result: 11min audio in ~1min wall, single pass. `transcript.{json 37K, srt 16K, vtt 16K, txt 10K}`.
+- QA: 165 segments, 00:00 → 00:11:06, opens on-theme ("obsession"). Manifest updated.
+- Pipeline status: extractor path (audio-first → chunked whisper → merged transcript → manifest) now proven twice, both jobs.
+
+## 2026-11-27 — `analyst` subagent built (subjective viral scoring v1)
+- Goal: Research agent that mines transcripts for viral/reel-worthy moments and returns ranked timestamps for multiple clips.
+- Approach: `.opencode/agents/analyst.md` (mode subagent, read-only: no edit/shell). Inputs: job_id, clip_count (5), 15–60s bounds. Scores subjectively v1 — hook-in-3s, quotability, emotional charge, surprise, self-containment, shareability — with 1–2 line rationale each. Outputs manifest-ready JSON + readable ranked list. Objective metrics explicitly parked.
+- AGENTS.md updated: analyst row live, agenda item 4 in-progress, open-questions notes objective-metrics future.
+- Follow-up: first delegation — run `analyst` on 0GISrdSHUuk (165 segments, 11min) and review candidate quality before trusting it on the 83-min job.
+
+## 2026-11-27 — First `analyst` delegation: 5 candidates, all verified
+- Result: analyst swept 11:07 end-to-end, excluded sponsor/outro (00:10:04+), returned 5 non-overlapping 19–32s candidates spread 00:00–00:07 with verbatim hooks + 1-2 line rationales + reel titles.
+- QA (orchestrator): no overlaps, all within 667s duration, hooks verified verbatim in transcript JSON, durations match claims. Filed into `projects/2026-11-27-0GISrdSHUuk/manifest.json` segments[].
+- What worked: output contract held (manifest-ready JSON + readable list), full-duration sweep, sensible exclusions. Review before trusting on 83-min job: PASSED.
+- Follow-up: cutting video clips needs VIDEO bytes — requires user's explicit full/segment video fetch call (audio-only so far). Then `editor` work: download segments + 9:16 crops.
+
+## 2026-11-27 — Analyst output stored as `clips.json` artifact
+- What: `projects/2026-11-27-0GISrdSHUuk/clips.json` (artifact_version 1) bundles the 5 analyst candidates with full video metadata (title, uploader, upload_date, duration, views/likes/comments, tags, description, thumbnail) + source file paths + analyst run info (subjective-v1, bounds, verification note, sponsor exclusion).
+- Convention going forward: every analyst run writes `projects/<job>/clips.json` alongside `manifest.json` (whose `segments[]` mirrors the candidates). AGENTS.md projects line + item 5 updated.

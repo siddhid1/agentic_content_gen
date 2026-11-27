@@ -1,0 +1,26 @@
+# Models (large binaries, re-downloadable — see notes/recipes.md)
+models/*
+!models/.gitkeep
+
+# Media: all downloaded / derived blobs (re-fetchable via scripts)
+media/raw/*
+!media/raw/.gitkeep
+media/work/*
+!media/work/.gitkeep
+media/out/*
+!media/out/.gitkeep
+
+# Redundant safety: never commit audio/video/subtitle blobs anywhere else
+*.wav
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.vtt
+*.srt
+*.info.json
+
+# OS / editor
+.DS_Store
+*.swp
+*~
