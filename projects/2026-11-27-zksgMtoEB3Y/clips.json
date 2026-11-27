@@ -1,0 +1,116 @@
+{
+  "artifact": "clip-candidates",
+  "artifact_version": 1,
+  "job_id": "2026-11-27-zksgMtoEB3Y",
+  "generated_at_utc": "2026-11-27T14:16:16Z",
+  "video": {
+    "id": "zksgMtoEB3Y",
+    "title": "You Can Have Everything You Want in 90 Days",
+    "uploader": "MoreMozi",
+    "uploader_id": "@MoreMozi",
+    "channel": "MoreMozi",
+    "channel_follower_count": 174000,
+    "upload_date": "20260827",
+    "timestamp": 1787797816,
+    "duration": 599,
+    "duration_string": "9:59",
+    "view_count": 793109,
+    "like_count": 10843,
+    "comment_count": 177,
+    "webpage_url": "https://www.youtube.com/watch?v=zksgMtoEB3Y",
+    "categories": [
+      "People & Blogs"
+    ],
+    "tags": [
+      "alex hormozi",
+      "hormozi highlights",
+      "hormozi hotline",
+      "hormozi",
+      "business"
+    ],
+    "description": "Download your free scaling roadmap here: https://www.acquisition.com/roadmap?el=yt-moremozi-zksgmtoeb3y-scaling-roadmap-lead&htrafficsource=youtube&utm_source=youtube&utm_medium=moremozi&utm_campaign=zksgMtoEB3Y&utm_content=scaling-roadmap-lead\n\nBusiness owners: Want to scale faster? We provide in-person advisory for companies doing at least $1M per year: https://www.acquisition.com/workshop-yt-d?el=yt-moremozi-zksgmtoeb3y-scaling-roadmap-workshop&htrafficsource=youtube&utm_source=youtube&utm_medium=moremozi&utm_campaign=zksgMtoEB3Y&utm_content=scaling-roadmap-workshop\n\nIf you're new to my channel, my name is Alex Hormozi. I'm the founder and managing partner of Acquisition.com. It's a family office, which is just a formal way of saying we invest our own money into companies. Our 10 portfolio companies bring in over $250,000,000+ per year. Our ownership stake varies between 20% and 100% of them. Given this is a YT channel, and anyone can claim anything, I'll give you some stuff you can google to verify below.\n\nHow I got here\u2026\n\n21: Graduated Vanderbilt in 3 years Magna Cum Laude, and took a fancy consulting job.\n23 yrs old: Left my fancy consulting job to start a business (a gym).\n24 yrs old: Open 5 gym locations.\n26 yrs old: Closed down 6th gym. Lost everything.\n26 yrs old: Got back to launching gyms (launched 33). Then, lost everything for a 2nd time.\n26 yrs old: In desperation, started licensing model as a hail mary. It worked.\n27 yrs old: \"Gym Launch\" does $3M profit the next 6 months. Then $17M profit next 12 months.\n28 yrs old: Started Prestige Labs. $20M the first year.\n29 yrs old: Launched ALAN, a software company for agencies to work leads for customers. Scaled to $1.7mmo within 6 months.\n31 yrs old: Sold 75% of UseAlan to a strategic buyer in an all stock deal.\n31 yrs old: Sold 66% of Gym Launch & Prestige Labs at $46.2M valuation in all-cash deal to American Pacific Group. (you can google it)\n31 yrs old: Started our family office Acquisition.com. We invest and scale companies using the $42M in distributions we had taken + the cash from the $46.2M exit.\n32 yrs old: Started making free content showing how we grow companies to make real business education accessible to everyone (and) to attract business owners to invest or scale their businesses.\n34 yrs old: I became co-owner of https://Skool.com to help the many people who want to start a business online do so.\n\nToday: Our portfolio now does $200M/yr between 10 companies. The largest doing $100M/yr the smallest doing $5M per year. Our ownership varies between 20% and 100% ownership of the companies. Many of them we invested in early and helped grow (which is how we make our money - not youtube videos).\n\nTo all the gladiators in the arena, we're all in the middle of writing our own stories. The worse the monsters, the more epic the story.\n\nYou either get an epic outcome or an epic story. Both mean you win.\n\nKeep crushing. May your desires be greater than your obstacles.\n\nNever quit,\n\nAlex\n\nDISCLOSURE\nInformation shared here is for educational purposes only. Individuals and business owners should evaluate their own business strategies, and identify any potential risks. The information shared here is not a guarantee of success. Your results may vary.\nCopyright \u00a9 2026.",
+    "thumbnail": "https://i.ytimg.com/vi_webp/zksgMtoEB3Y/maxresdefault.webp"
+  },
+  "source_files": {
+    "audio": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav",
+    "info_json": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.info.json",
+    "auto_subs": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.en-orig.vtt",
+    "transcript": {
+      "base": "media/work/2026-11-27-zksgMtoEB3Y/transcript",
+      "model": "models/ggml-base.en.bin",
+      "lang": "en",
+      "normalized_audio": "media/work/2026-11-27-zksgMtoEB3Y/audio16k.wav",
+      "segments": 111,
+      "words": 1992,
+      "wall_clock_sec": 96,
+      "files": {
+        "txt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.txt",
+        "srt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.srt",
+        "vtt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.vtt",
+        "json": "media/work/2026-11-27-zksgMtoEB3Y/transcript.json",
+        "log": "media/work/2026-11-27-zksgMtoEB3Y/transcribe.log"
+      }
+    }
+  },
+  "analyst": {
+    "agent": "analyst",
+    "scoring": "subjective-v1",
+    "clip_count_requested": 5,
+    "min_s": 15,
+    "max_s": 60,
+    "verification": "orchestrator: no overlaps, within duration, 5/5 hooks verbatim",
+    "sponsor_excluded_from": null
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "start": "00:00:00",
+      "end": "00:00:15",
+      "label": "hook",
+      "hook": "you have a productivity hack, an easy productivity hack, instead of spending time",
+      "rationale": "Instant hook + maximal quotability. Contrarian, self-contained.",
+      "title": "Stop waiting to feel ready. Starting IS the mood.",
+      "duration_s": 15
+    },
+    {
+      "rank": 2,
+      "start": "00:03:28",
+      "end": "00:03:44",
+      "label": "one-liner",
+      "hook": "you that I absolutely adore. It just takes work, shit loads and shit loads of work.",
+      "rationale": "Brutal punchline; outrage-tinged truth bomb, highly shareable.",
+      "title": "The work doesn't care who you are.",
+      "duration_s": 16
+    },
+    {
+      "rank": 3,
+      "start": "00:01:50",
+      "end": "00:02:43",
+      "label": "story",
+      "hook": "So the zygonic effect was a study originally done on servers in restaurants.",
+      "rationale": "Surprise story reframing procrastination as brain science. Curiosity gap + payoff.",
+      "title": "Your brain HATES unfinished work (use it)",
+      "duration_s": 53
+    },
+    {
+      "rank": 4,
+      "start": "00:05:32",
+      "end": "00:05:52",
+      "label": "one-liner",
+      "hook": "One that is probably the most common is I will do what is required. And",
+      "rationale": "Hormozi mantra with emotional charge; raw and repeatable.",
+      "title": "\"I will do what is required\" \u2014 Hormozi's mantra",
+      "duration_s": 20
+    },
+    {
+      "rank": 5,
+      "start": "00:08:58",
+      "end": "00:09:22",
+      "label": "twist",
+      "hook": "again, which is just that like most people's definition of work is a negative one, which is",
+      "rationale": "Contrarian late-video reframe; send-to-a-friend energy.",
+      "title": "You hear 'pain.' They hear something else.",
+      "duration_s": 24
+    }
+  ]
+}

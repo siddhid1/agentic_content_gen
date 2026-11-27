@@ -150,3 +150,31 @@ Append newest last. Format per AGENTS.md.
 - Fix: `scripts/snap_bounds.py` (new): semantic cover-the-segment + `silencedetect` snap. Rules learned the hard way: tight silence window (+1s, pauses ≥0.25s — farther silences are mid-next-thought); starts snap FORWARD to hook onset within +1.5s (never drag previous-sentence tail); detection floor `-30dB:0.15s`; `-nostdin` everywhere (ffmpeg eats heredocs); pad downloads head -2s/tail +6s.
 - New bounds: c1 00:04:16.85–00:04:40.80, c2 00:06:21.08–00:06:40.35, c3 00:00:21.28–00:00:40.36, c4 00:06:46.52–00:07:18.34 (true breath pause), c5 00:02:19.35–00:02:39.24. Micro-fades `afade in 0.02s / out 0.15s`.
 - Re-cut all 5 from padded sections; A/V ≤0.04s on all five. `clips.json` keeps analyst + snapped bounds (`bound_snap` block); manifest `edits[]` records method. Recipe added to `ffmpeg-edit` skill §5.
+
+## 2026-11-27 — Clean slate + full pipeline re-run (all delegated)
+- What: wiped media/{raw,work,out} + projects/* (1.9G reclaimed; code, skills, agents, notes, models kept). Committed wipe. Re-running extractor→analyst→editor on all three URLs via subagents, shortest first.
+- Order: 0GISrdSHUuk (11min) → zksgMtoEB3Y (10min) → FlibCSZ93gM (83min, chunked).
+- 2026-11-27 update: Jordan episode (FlibCSZ93gM) KILLED from the queue per user — re-run covers the two short videos only.
+
+## 2026-11-27 — extractor re-run job 1/2: 0GISrdSHUuk audio-first + transcribe
+- Goal: fresh pipeline re-run job 1 of 2 (FlibCSZ93gM killed; zksgMtoEB3Y is job 2). No timestamps yet → audio-only full with logged reason.
+- Command / approach:
+  - scripts/yt_segment.sh --url "https://www.youtube.com/watch?v=0GISrdSHUuk" --full --reason "fresh pipeline re-run job 1 of 3: no timestamps yet, audio-first full needed for transcription" --audio-only
+  - Subs: en-orig.vtt auto-fetch succeeded (best-effort, non-blocking).
+  - scripts/whisper_transcribe.sh --input media/raw/0GISrdSHUuk/0GISrdSHUuk.wav --outdir media/work/2026-11-27-0GISrdSHUuk --model models/ggml-base.en.bin --lang en (single pass, 11min < 30min threshold)
+- Result: "The Worst Thing A Man Can Waste", 667s (11:07). Raw WAV 128M + info.json + en-orig.vtt (133M dir). audio16k.wav 21M. Transcript: 165 segments, 1841 words, base.en, ~49s wall (16 threads). Manifest: projects/2026-11-27-0GISrdSHUuk/manifest.json.
+- What worked: n-challenge warnings but opus 251 format downloaded fine; matches prior run's 165-segment count exactly.
+- Follow-up: hand off to analyst for clip candidates; editor fetches video sections only after timestamps chosen.
+
+## 2026-11-27 — extractor: zksgMtoEB3Y audio-first fetch + transcribe (job 2 of 2)
+- Goal: Fetch + transcribe https://www.youtube.com/watch?v=zksgMtoEB3Y (job_id 2026-11-27-zksgMtoEB3Y, "You Can Have Everything You Want in 90 Days" MoreMozi ~10min). Fresh run; FlibCSZ93gM untouched.
+- Command / approach: `scripts/yt_segment.sh --url ... --full --reason "job 2026-11-27-zksgMtoEB3Y: no timestamps yet, first fetch audio-only full for transcript" --audio-only` → `scripts/whisper_transcribe.sh --input media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav --outdir media/work/2026-11-27-zksgMtoEB3Y --model models/ggml-base.en.bin --lang en`. Manifest → projects/2026-11-27-zksgMtoEB3Y/manifest.json.
+- Result: audio-only FULL (no timestamps yet — transcript path, per audio-first policy). media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav 110M, 598.7s (9:59, matches YT 599s) + info.json + en-orig.vtt subs (101KB, auto-subs succeeded). Normalized audio16k.wav 19M. Transcribe single-pass (under 30min threshold) with ggml-base.en.bin, 1m36s wall → transcript.{txt,srt,vtt,json}: 111 segments, 1992 words. Spot-check in sync (first 0:00-0:05 "productivity hack", mid 4:42 "Saturday afternoons off", last 9:56-9:58 "rest of your life").
+- What worked / what didn't: audio fetch ~10s; subs best-effort succeeded via en-orig (no 429); whisper single pass fine for 10min.
+- Follow-up: ready for analyst clip mining (transcript.json has per-segment ms timestamps).
+
+## 2026-11-27 — Full delegated re-run complete (2 videos, 10 clips)
+- Chain per video: extractor → analyst → editor, all via subagents; orchestrator filed manifests only.
+- 0GISrdSHUuk: 165 segs → 5 candidates → 5 clips (14.7–57.3s), 4K source = sharp downscale, all drift ≤0.038s.
+- zksgMtoEB3Y: 111 segs → 5 candidates → 5 clips (14.7–54s), 1080p source = soft upscale (noted). Editor caught truncated section download at verification (drift 14.8s), re-fetched, re-snapped, re-encoded clean — recipe earns its keep.
+- FlibCSZ93gM killed per user; not re-run.

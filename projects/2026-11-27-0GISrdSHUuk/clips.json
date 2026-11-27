@@ -1,0 +1,123 @@
+{
+  "artifact": "clip-candidates",
+  "artifact_version": 1,
+  "job_id": "2026-11-27-0GISrdSHUuk",
+  "generated_at_utc": "2026-11-27T14:13:46Z",
+  "video": {
+    "id": "0GISrdSHUuk",
+    "title": "The Worst Thing A Man Can Waste",
+    "uploader": "Chris Williamson",
+    "uploader_id": "@ChrisWillx",
+    "channel": "Chris Williamson",
+    "channel_follower_count": 4530000,
+    "upload_date": "20260729",
+    "timestamp": 1785337235,
+    "duration": 667,
+    "duration_string": "11:07",
+    "view_count": 289556,
+    "like_count": 5353,
+    "comment_count": 148,
+    "webpage_url": "https://www.youtube.com/watch?v=0GISrdSHUuk",
+    "categories": [
+      "People & Blogs"
+    ],
+    "tags": [
+      "modern wisdom",
+      "podcast",
+      "chris williamson",
+      "Chris Williamson modern wisdom",
+      "modern wisdom podcast",
+      "chriswillx",
+      "Chris Williamson Modern Wisdom Podcast",
+      "Chris Williamson",
+      "Chris Williamson podcast",
+      "Chris Williamson Modern Wisdom",
+      "Chris Williamson interviews",
+      "Chris Williamson life lessons",
+      "Chris Williamson on self-improvement",
+      "Chris Williamson on masculinity",
+      "Chris Williamson social dynamics",
+      "Chris Williamson on relationships",
+      "Chris Williamson productivity",
+      "Chris Williamson health",
+      "chris"
+    ],
+    "description": "What is the fine line between obsession and genius? Obsession might be your superpower, but you shouldn't let it ruin your life. So why is obsession so misunderstood?\n\nGet a Free Sample Pack of LMNT\u2019s most popular flavours with your first purchase at https://drinklmnt.com/modernwisdom\n\n-\n\nGet access to every episode 10 hours before YouTube by subscribing for free on Spotify - https://spotify.modernwisdom.com or Apple Podcasts - https://apple.modernwisdom.com\n\nGet my free Reading List of 100 life-changing books here - https://chriswillx.com/books/\n\nTry my productivity energy drink Neutonic here - https://neutonic.com/modernwisdom\n\n-\n\nGet in touch in the comments below or head to...\nInstagram: https://www.instagram.com/chriswillx \nTwitter: https://www.twitter.com/chriswillx\nEmail: https://chriswillx.com/contact/",
+    "thumbnail": "https://i.ytimg.com/vi/0GISrdSHUuk/maxresdefault.jpg"
+  },
+  "source_files": {
+    "audio": "media/raw/0GISrdSHUuk/0GISrdSHUuk.wav",
+    "info_json": "media/raw/0GISrdSHUuk/0GISrdSHUuk.info.json",
+    "auto_subs": "media/raw/0GISrdSHUuk/0GISrdSHUuk.en-orig.vtt",
+    "transcript": {
+      "json": "media/work/2026-11-27-0GISrdSHUuk/transcript.json",
+      "model": "models/ggml-base.en.bin",
+      "segments": 165,
+      "srt": "media/work/2026-11-27-0GISrdSHUuk/transcript.srt",
+      "txt": "media/work/2026-11-27-0GISrdSHUuk/transcript.txt",
+      "vtt": "media/work/2026-11-27-0GISrdSHUuk/transcript.vtt",
+      "words": 1841
+    }
+  },
+  "analyst": {
+    "agent": "analyst",
+    "scoring": "subjective-v1",
+    "clip_count_requested": 5,
+    "min_s": 15,
+    "max_s": 60,
+    "verification": "orchestrator: no overlaps, within duration, 4/5 hooks verbatim (rank4 contraction variant doesn't/does not \u2014 accepted)",
+    "sponsor_excluded_from": "00:10:04"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "start": "00:06:21",
+      "end": "00:07:18",
+      "label": "one-liner",
+      "hook": "What often looks like discipline today is just the echo of someone's past obsessions.",
+      "rationale": "Strongest contrarian reframe; end line is the title payoff. Pure quotability + shareability, self-contained.",
+      "title": "Discipline is just the echo of obsession",
+      "duration_s": 57
+    },
+    {
+      "rank": 2,
+      "start": "00:00:24",
+      "end": "00:00:51",
+      "label": "hook",
+      "hook": "So here's the simplest way to separate those three out.",
+      "rationale": "Perfect cold open: trio framework in one quotable line. Stops scrollers, zero context.",
+      "title": "Discipline vs Motivation vs Obsession",
+      "duration_s": 27
+    },
+    {
+      "rank": 3,
+      "start": "00:02:03",
+      "end": "00:02:39",
+      "label": "hook",
+      "hook": "And obsession is friction inverted.",
+      "rationale": "Most vivid imagery (shower/car/bed, poltergeist big brother). Awe + recognition.",
+      "title": "Obsession is friction inverted",
+      "duration_s": 36
+    },
+    {
+      "rank": 4,
+      "start": "00:03:56",
+      "end": "00:04:29",
+      "label": "twist",
+      "hook": "And when it appears, it doesn't last forever, which is a tragedy.",
+      "rationale": "Obsession expires, can't be summoned; urgency + surrender CTA drives sends.",
+      "title": "Obsession is a non-renewable fuel source",
+      "duration_s": 33
+    },
+    {
+      "rank": 5,
+      "start": "00:09:39",
+      "end": "00:10:04",
+      "label": "story",
+      "hook": "I love the fact that obsession gets a really bad rap and in many ways, it can be horrible,",
+      "rationale": "Best late-video closer; identity payoff lands cold.",
+      "title": "I just used to be obsessed \u2014 now it's who I am",
+      "duration_s": 25
+    }
+  ]
+}

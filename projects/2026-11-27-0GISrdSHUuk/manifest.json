@@ -1,0 +1,132 @@
+{
+  "job_id": "2026-11-27-0GISrdSHUuk",
+  "segments": [
+    {
+      "rank": 1,
+      "start": "00:06:21",
+      "end": "00:07:18",
+      "duration_s": 57,
+      "label": "one-liner",
+      "hook": "What often looks like discipline today is just the echo of someone's past obsessions.",
+      "rationale": "Strongest contrarian reframe; end line is the title payoff. Pure quotability + shareability, self-contained.",
+      "title": "Discipline is just the echo of obsession"
+    },
+    {
+      "rank": 2,
+      "start": "00:00:24",
+      "end": "00:00:51",
+      "duration_s": 27,
+      "label": "hook",
+      "hook": "So here's the simplest way to separate those three out.",
+      "rationale": "Perfect cold open: trio framework in one quotable line. Stops scrollers, zero context.",
+      "title": "Discipline vs Motivation vs Obsession"
+    },
+    {
+      "rank": 3,
+      "start": "00:02:03",
+      "end": "00:02:39",
+      "duration_s": 36,
+      "label": "hook",
+      "hook": "And obsession is friction inverted.",
+      "rationale": "Most vivid imagery (shower/car/bed, poltergeist big brother). Awe + recognition.",
+      "title": "Obsession is friction inverted"
+    },
+    {
+      "rank": 4,
+      "start": "00:03:56",
+      "end": "00:04:29",
+      "duration_s": 33,
+      "label": "twist",
+      "hook": "And when it appears, it doesn't last forever, which is a tragedy.",
+      "rationale": "Obsession expires, can't be summoned; urgency + surrender CTA drives sends.",
+      "title": "Obsession is a non-renewable fuel source"
+    },
+    {
+      "rank": 5,
+      "start": "00:09:39",
+      "end": "00:10:04",
+      "duration_s": 25,
+      "label": "story",
+      "hook": "I love the fact that obsession gets a really bad rap and in many ways, it can be horrible,",
+      "rationale": "Best late-video closer; identity payoff lands cold.",
+      "title": "I just used to be obsessed \u2014 now it's who I am"
+    }
+  ],
+  "source": {
+    "path": "media/raw/0GISrdSHUuk/0GISrdSHUuk.wav",
+    "title": "The Worst Thing A Man Can Waste",
+    "url": "https://www.youtube.com/watch?v=0GISrdSHUuk"
+  },
+  "transcripts": [
+    {
+      "json": "media/work/2026-11-27-0GISrdSHUuk/transcript.json",
+      "model": "models/ggml-base.en.bin",
+      "segments": 165,
+      "srt": "media/work/2026-11-27-0GISrdSHUuk/transcript.srt",
+      "txt": "media/work/2026-11-27-0GISrdSHUuk/transcript.txt",
+      "vtt": "media/work/2026-11-27-0GISrdSHUuk/transcript.vtt",
+      "words": 1841
+    }
+  ],
+  "edits": [
+    {
+      "type": "bound_snap",
+      "tool": "scripts/snap_bounds.py"
+    },
+    {
+      "type": "crop",
+      "aspect": "9:16",
+      "strategy": "center",
+      "filter": "crop=ih*9/16:ih,scale=1080:1920"
+    },
+    {
+      "type": "encode",
+      "v": "libx264 crf20 veryfast",
+      "a": "aac 160k",
+      "flags": "faststart",
+      "fade": "afade in 0.02s/out 0.15s"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_01.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 57.27,
+      "av_drift_s": 0.006,
+      "source_section": "381.08-438.34",
+      "size_mb": 20.4
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_02.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 27.86,
+      "av_drift_s": 0.019,
+      "source_section": "24.47-52.35",
+      "size_mb": 10.2
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_03.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 35.95,
+      "av_drift_s": 0.033,
+      "source_section": "123.32-159.24",
+      "size_mb": 13.3
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_04.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 33.74,
+      "av_drift_s": 0.038,
+      "source_section": "236.22-270.00",
+      "size_mb": 12.4
+    },
+    {
+      "path": "media/out/2026-11-27-0GISrdSHUuk/clip_05.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 26.19,
+      "av_drift_s": 0.017,
+      "source_section": "578.35-604.56",
+      "size_mb": 10.3
+    }
+  ]
+}

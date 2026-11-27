@@ -1,0 +1,151 @@
+{
+  "job_id": "2026-11-27-zksgMtoEB3Y",
+  "source": {
+    "title": "You Can Have Everything You Want in 90 Days",
+    "uploader": "MoreMozi",
+    "url": "https://www.youtube.com/watch?v=zksgMtoEB3Y",
+    "video_id": "zksgMtoEB3Y",
+    "youtube_duration_sec": 599,
+    "audio_path": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav",
+    "audio_duration_sec": 598.69,
+    "audio_bytes": 114948886,
+    "info_json": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.info.json",
+    "youtube_subs": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.en-orig.vtt"
+  },
+  "fetch": {
+    "mode": "audio-only full",
+    "reason": "job 2026-11-27-zksgMtoEB3Y (job 2 of 2): no timestamps yet, first fetch is audio-only full for transcript per extractor audio-first policy",
+    "segments": []
+  },
+  "transcripts": [
+    {
+      "base": "media/work/2026-11-27-zksgMtoEB3Y/transcript",
+      "model": "models/ggml-base.en.bin",
+      "lang": "en",
+      "normalized_audio": "media/work/2026-11-27-zksgMtoEB3Y/audio16k.wav",
+      "segments": 111,
+      "words": 1992,
+      "wall_clock_sec": 96,
+      "files": {
+        "txt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.txt",
+        "srt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.srt",
+        "vtt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.vtt",
+        "json": "media/work/2026-11-27-zksgMtoEB3Y/transcript.json",
+        "log": "media/work/2026-11-27-zksgMtoEB3Y/transcribe.log"
+      }
+    }
+  ],
+  "segments": [
+    {
+      "rank": 1,
+      "start": "00:00:00",
+      "end": "00:00:15",
+      "duration_s": 15,
+      "label": "hook",
+      "hook": "you have a productivity hack, an easy productivity hack, instead of spending time",
+      "rationale": "Instant hook + maximal quotability. Contrarian, self-contained.",
+      "title": "Stop waiting to feel ready. Starting IS the mood."
+    },
+    {
+      "rank": 2,
+      "start": "00:03:28",
+      "end": "00:03:44",
+      "duration_s": 16,
+      "label": "one-liner",
+      "hook": "you that I absolutely adore. It just takes work, shit loads and shit loads of work.",
+      "rationale": "Brutal punchline; outrage-tinged truth bomb, highly shareable.",
+      "title": "The work doesn't care who you are."
+    },
+    {
+      "rank": 3,
+      "start": "00:01:50",
+      "end": "00:02:43",
+      "duration_s": 53,
+      "label": "story",
+      "hook": "So the zygonic effect was a study originally done on servers in restaurants.",
+      "rationale": "Surprise story reframing procrastination as brain science. Curiosity gap + payoff.",
+      "title": "Your brain HATES unfinished work (use it)"
+    },
+    {
+      "rank": 4,
+      "start": "00:05:32",
+      "end": "00:05:52",
+      "duration_s": 20,
+      "label": "one-liner",
+      "hook": "One that is probably the most common is I will do what is required. And",
+      "rationale": "Hormozi mantra with emotional charge; raw and repeatable.",
+      "title": "\"I will do what is required\" \u2014 Hormozi's mantra"
+    },
+    {
+      "rank": 5,
+      "start": "00:08:58",
+      "end": "00:09:22",
+      "duration_s": 24,
+      "label": "twist",
+      "hook": "again, which is just that like most people's definition of work is a negative one, which is",
+      "rationale": "Contrarian late-video reframe; send-to-a-friend energy.",
+      "title": "You hear 'pain.' They hear something else."
+    }
+  ],
+  "edits": [
+    {
+      "type": "bound_snap",
+      "tool": "scripts/snap_bounds.py"
+    },
+    {
+      "type": "crop",
+      "aspect": "9:16",
+      "strategy": "center",
+      "filter": "crop=ih*9/16:ih,scale=1080:1920"
+    },
+    {
+      "type": "encode",
+      "v": "libx264 crf20 veryfast",
+      "a": "aac 160k",
+      "flags": "faststart",
+      "fade": "afade in 0.02s/out 0.15s"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_01.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 14.7,
+      "av_drift_s": 0.02,
+      "source_section": "0-21",
+      "size_mb": 1.84
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_02.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 16.77,
+      "av_drift_s": 0.0,
+      "source_section": "206-230",
+      "size_mb": 1.95
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_03.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 53.97,
+      "av_drift_s": 0.01,
+      "source_section": "108-169",
+      "size_mb": 9.17
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_04.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 20.27,
+      "av_drift_s": 0.0,
+      "source_section": "330-358",
+      "size_mb": 5.04
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_05.mp4",
+      "spec": "1080x1920, h264, aac",
+      "approx_duration_s": 23.67,
+      "av_drift_s": 0.01,
+      "source_section": "536-568",
+      "size_mb": 5.18
+    }
+  ]
+}
