@@ -58,7 +58,7 @@
     "clip_count_requested": 5,
     "min_s": 15,
     "max_s": 60,
-    "verification": "orchestrator: no overlaps, within duration, 5/5 hooks verbatim | rank1 v5: pure gap midpoint, no fade",
+    "verification": "orchestrator: no overlaps, within duration, 5/5 hooks verbatim | rank1 v5: pure gap midpoint, no fade | ranks2-5 v6: pure gap, no fade, bounds reproduced exactly",
     "sponsor_excluded_from": null
   },
   "candidates": [
@@ -81,7 +81,8 @@
       "hook": "you that I absolutely adore. It just takes work, shit loads and shit loads of work.",
       "rationale": "Brutal punchline; outrage-tinged truth bomb, highly shareable.",
       "title": "The work doesn't care who you are.",
-      "duration_s": 16
+      "duration_s": 16,
+      "bound_method": "pure-gap-no-fade"
     },
     {
       "rank": 3,
@@ -91,7 +92,8 @@
       "hook": "So the zygonic effect was a study originally done on servers in restaurants.",
       "rationale": "Surprise story reframing procrastination as brain science. Curiosity gap + payoff.",
       "title": "Your brain HATES unfinished work (use it)",
-      "duration_s": 53
+      "duration_s": 53,
+      "bound_method": "pure-gap-no-fade"
     },
     {
       "rank": 4,
@@ -101,7 +103,8 @@
       "hook": "One that is probably the most common is I will do what is required. And",
       "rationale": "Hormozi mantra with emotional charge; raw and repeatable.",
       "title": "\"I will do what is required\" \u2014 Hormozi's mantra",
-      "duration_s": 20
+      "duration_s": 20,
+      "bound_method": "pure-gap-no-fade"
     },
     {
       "rank": 5,
@@ -111,7 +114,8 @@
       "hook": "again, which is just that like most people's definition of work is a negative one, which is",
       "rationale": "Contrarian late-video reframe; send-to-a-friend energy.",
       "title": "You hear 'pain.' They hear something else.",
-      "duration_s": 24
+      "duration_s": 24,
+      "bound_method": "pure-gap-no-fade"
     }
   ]
 }

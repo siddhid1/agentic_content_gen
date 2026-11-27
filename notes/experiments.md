@@ -199,3 +199,8 @@ Append newest last. Format per AGENTS.md.
 ## 2026-11-27 — clip_01 pure gap-method cut (no dead air, no fade)
 - User call: regenerate rank1 with ONLY the gap rule — midpoint end, zero fade, zero room tone.
 - Cut 0.92 -> 16.32 from padded section, no afade. 15.4s, 1080x1920 h264+aac.
+
+## 2026-11-27 — Pure gap rule locked in, Hormozi set complete (v6)
+- User verdict: pure gap midpoint is exactly right. snap_bounds.py rewritten: gap rule is the ONLY end method (waveform/room-tone/word-anchor code removed). ffmpeg-edit §2 rewritten to match: no fades, hard cuts.
+- Clips 02-05 re-cut pure-gap, bounds reproduced exactly, A/V drift ≤0.03s. Clip_01 (pure gap, no fade) approved as template.
+- Full Hormozi set now: 5/5 pure-gap hard cuts. Williamson set still on older method — same treatment on request.
