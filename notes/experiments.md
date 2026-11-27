@@ -108,3 +108,7 @@ Append newest last. Format per AGENTS.md.
 ## 2026-11-27 — Analyst output stored as `clips.json` artifact
 - What: `projects/2026-11-27-0GISrdSHUuk/clips.json` (artifact_version 1) bundles the 5 analyst candidates with full video metadata (title, uploader, upload_date, duration, views/likes/comments, tags, description, thumbnail) + source file paths + analyst run info (subjective-v1, bounds, verification note, sponsor exclusion).
 - Convention going forward: every analyst run writes `projects/<job>/clips.json` alongside `manifest.json` (whose `segments[]` mirrors the candidates). AGENTS.md projects line + item 5 updated.
+
+## 2026-11-27 — Core logic pushed to GitHub
+- What: `git init` + hardened `.gitignore` (models/, media blobs, *.wav/mp4/vtt/srt/info.json) + push to `siddhid1/agentic_content_gen` (`main`).
+- In: AGENTS.md, `.opencode/` (extractor, analyst, 2 skills), `scripts/` × 3, `notes/` × 4, project manifests + clips.json, dir `.gitkeep`s. Out: all audio/video/models (~1.2GB stays local). Repo footprint 244K.
