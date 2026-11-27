@@ -58,19 +58,20 @@
     "clip_count_requested": 5,
     "min_s": 15,
     "max_s": 60,
-    "verification": "orchestrator: no overlaps, within duration, 5/5 hooks verbatim",
+    "verification": "orchestrator: no overlaps, within duration, 5/5 hooks verbatim | rank1 v5: pure gap midpoint, no fade",
     "sponsor_excluded_from": null
   },
   "candidates": [
     {
       "rank": 1,
-      "start": "00:00:00",
-      "end": "00:00:15",
+      "start": "00:00:00.92",
+      "end": "00:00:16.32",
       "label": "hook",
       "hook": "you have a productivity hack, an easy productivity hack, instead of spending time",
       "rationale": "Instant hook + maximal quotability. Contrarian, self-contained.",
       "title": "Stop waiting to feel ready. Starting IS the mood.",
-      "duration_s": 15
+      "duration_s": 15.4,
+      "bound_method": "pure-gap-midpoint-no-fade"
     },
     {
       "rank": 2,

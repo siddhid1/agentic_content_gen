@@ -103,14 +103,14 @@
       "v": "libx264 crf20 veryfast",
       "a": "aac 160k",
       "flags": "faststart",
-      "fade": "afade in 0.02s/out 0.3s"
+      "fade": "none (rank1 v5)"
     }
   ],
   "outputs": [
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_01.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 15.12,
+      "approx_duration_s": 15.4,
       "av_drift_s": 0.013,
       "source_section": "0-21",
       "size_mb": 1.88

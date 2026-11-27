@@ -195,3 +195,7 @@ Append newest last. Format per AGENTS.md.
 - Change: snap_bounds.py --words-json (anchor to last word token, not segment end) + gap-cap 1.5 -> 0.6. New tokens_full.json via whisper --output-json-full (~47s).
 - Result: 5/5 re-cut, A/V drift ≤0.023s. Clip_01 tail fixed (ends on speech + fade, max -20.6dB).
 - Caveat (editor-verified): word tokens ALSO overshoot true speech end by ~1s (clip_02 token claims 16.58, audio silent from ~15.5). Clips 2-5 carry 1.5-2s airy tails. Next step if wanted: acoustic clamp on the word anchor (silence-detect pull-back) — parked, user dropped waveform for ends.
+
+## 2026-11-27 — clip_01 pure gap-method cut (no dead air, no fade)
+- User call: regenerate rank1 with ONLY the gap rule — midpoint end, zero fade, zero room tone.
+- Cut 0.92 -> 16.32 from padded section, no afade. 15.4s, 1080x1920 h264+aac.
