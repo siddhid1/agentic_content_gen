@@ -122,3 +122,8 @@ Append newest last. Format per AGENTS.md.
 - Result: clip_01..05.mp4, all 1080x1920 h264+aac, 6–12MB. A/V durations match ≤0.03s on all five. Manifest `edits[]` + `outputs[]` filled.
 - Definition-of-done check: outputs exist and play (ffprobe OK), res/codec confirmed, A/V in sync, commands in recipes/scripts, logged here.
 - This was the first `editor`-shaped work (done inline, like extractor v1) — codify `editor` subagent + `ffmpeg-edit` skill next after one more repeat.
+
+## 2026-11-27 — `editor` subagent + `ffmpeg-edit` skill built (clipping only)
+- What: `.opencode/agents/editor.md` (mode subagent, shell for yt-dlp/ffmpeg/ffprobe, NO edit tool — reports structured JSON back, orchestrator files manifest) + `.opencode/skills/ffmpeg-edit/SKILL.md` (section fetch, accurate trims, 9:16 center crop, review-draft encode, ffprobe verification).
+- Scope: clipping only. Subtitle burn-in, transitions, face-tracked crops explicitly future — new skills first, no improvised filters.
+- AGENTS.md updated: editor row live, ffmpeg-edit live, agenda items 3 and 7 updated. First real delegation pending (next clip batch).

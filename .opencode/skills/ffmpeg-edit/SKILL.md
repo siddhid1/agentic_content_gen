@@ -1,0 +1,49 @@
+---
+name: FFmpeg Edit
+description: Cut, crop, and encode clips with ffmpeg. Section downloads via yt_segment.sh, accurate cuts, 9:16 crops, review-draft encodes, output verification.
+---
+
+## When to use
+
+Use for any clip production: fetching video sections, trimming, cropping to 9:16, encoding review drafts. Subtitle burn-in and fancier edits are FUTURE — not covered yet.
+
+## Directory convention
+
+- Read sections from `media/raw/<id>/` (download via `scripts/yt_segment.sh`, never full video without user call). Never modify `media/raw/`.
+- Intermediates → `media/work/<job>/`, finals → `media/out/<job>/clip_NN.mp4`.
+
+## Recipes
+
+### 1. Fetch only needed sections (no full video)
+
+```bash
+scripts/yt_segment.sh --url "<URL>" --segments "00:04:16-00:04:40,00:06:21-00:06:40"
+# Files land as media/raw/<id>/<id>_<startS>-<endS>.mp4 (4K if available — good for crops)
+```
+
+### 2. Accurate trims (re-encode; keyframe-exact boundaries)
+
+Section downloads already cut at boundaries (`--force-keyframes-at-cuts`). For extra trimming:
+
+```bash
+ffmpeg -n -ss <start> -to <end> -i in.mp4 -c:v libx264 -crf 20 -preset veryfast -c:a aac -b:a 160k out.mp4
+# -ss AFTER -i = accurate (slow). BEFORE -i = fast/keyframe-only (imprecise).
+```
+
+### 3. 9:16 center crop (default reel strategy)
+
+```bash
+ffmpeg -n -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" \
+  -c:v libx264 -crf 20 -preset veryfast -c:a aac -b:a 160k -movflags +faststart out.mp4
+# crop centers automatically. From 4K source this downscales (sharp); from 1080p it upscales (soft — note it).
+# Face-tracked / subject-aware crops are FUTURE work.
+```
+
+### 4. Verify every output (definition of done)
+
+```bash
+ffprobe -v error -show_entries stream=width,height,duration,codec_name -of default=noprint_wrappers=1 out.mp4
+# Expect 1080x1920, h264 + aac. Then compare audio vs video stream durations — must match within ~0.05s.
+```
+
+Report per clip: output path, size, wall-clock encode time, resolution/codec check, A/V drift.

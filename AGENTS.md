@@ -99,11 +99,11 @@ Work through these roughly in order. Check items off in `notes/experiments.md`.
 
 1. [x] Environment check: versions of `yt-dlp`, `ffmpeg`, `ffprobe`, GPU/hwaccel availability (`ffmpeg -hwaccels`, NVENC/VAAPI).
 2. [x] Download one short test video with metadata + subtitles; verify layout under `media/raw/`. (Done ×2: 83-min + 11-min, audio-first.)
-3. [ ] Basic edits: trim, concat, speed change, scale/crop to 9:16, audio normalize, burn-in subtitles.
+3. [~] Basic edits: trim, concat, speed change, scale/crop to 9:16, audio normalize, burn-in subtitles. (Trim/crop/encode proven in `editor`'s source run; concat/speed/burn-in pending.)
 4. [~] Clip selection: use transcript/subtitles to propose candidate segments (timestamps + rationale). (`analyst` subagent live — subjective v1 scoring; objective metrics later.)
 5. [~] A per-job **manifest** format (JSON/YAML) describing source, segments, edits, outputs. Try to make edits replayable from the manifest alone. (Stub in use: `source/segments/edits/outputs` + `transcripts[]`; analyst candidates feed `segments[]` AND are stored as standalone artifact `projects/<job>/clips.json` with video metadata; edits/outputs replay not yet proven.)
 6. [ ] Introduce Hyperframes for one overlay/title/caption task.
-7. [~] Try the same workflow three ways: (a) plain scripts, (b) skills only, (c) agent + sub-agents. Compare. (a+b done; (c) `extractor` built, first delegation pending.)
+7. [~] Try the same workflow three ways: (a) plain scripts, (b) skills only, (c) agent + sub-agents. Compare. (a+b done; (c) `extractor` proven ×2, `analyst` proven ×1, `editor` built from proven run — first delegation pending.)
 
 ## Architecture questions to answer (skills vs. agents)
 
@@ -124,7 +124,7 @@ Use this to guide experiments. Record answers in `notes/decisions.md`.
 | `orchestrator` (primary) | Take a goal, plan, delegate, track manifest                  | read/write, task delegation                       | main session plays this role |
 | `extractor` (sub)        | Audio-first fetch + metadata + transcribe, enforce policy    | bash (yt-dlp, ffmpeg, whisper-cli), write in `media/raw|work`, `projects/` | **live, proven ×2** |
 | `analyst` (sub)          | Mines transcripts for viral/reel-worthy moments, returns ranked clip timestamps (read-only; orchestrator writes manifest) | read-only (transcript JSON/SRT, manifest) | **live — subjective scoring v1** |
-| `editor` (sub)           | Execute cuts/encodes from the manifest                       | bash (ffmpeg), write in `media/work`, `media/out` | hypothesis |
+| `editor` (sub)           | Downloads video sections + encodes clips per spec (clipping only: cuts/crops/encodes; subs + fancier edits are future skills) | bash (yt-dlp, ffmpeg, ffprobe), write `media/work`, `media/out`; NO edit tool (reports back, orchestrator files manifest) | **live — clipping only** |
 | `composer` (sub, later)  | Hyperframes-based overlays/titles/captions                   | bash (hyperframes), write                         | hypothesis |
 | `reviewer` (sub)         | Probe outputs, check duration/audio/sync/format against spec | read-only + ffprobe                               | hypothesis |
 
@@ -132,7 +132,7 @@ Use this to guide experiments. Record answers in `notes/decisions.md`.
 
 - `yt-segment-download` — **live.** Audio-first + segment-first yt-dlp conventions and recipes.
 - `whisper-transcribe` — **live.** 16k mono normalize, chunked whisper-cli, `transcribe.log` progress.
-- `ffmpeg-edit` — cut/concat/scale/crop/encode recipes with safety defaults (next).
+- `ffmpeg-edit` — **live.** Section fetch, accurate trims, 9:16 center crop, review-draft encode, ffprobe verification. (Burn-in, transitions, face-tracked crops = future.)
 - `video-probe` — standard ffprobe inspection and summary.
 - `clip-manifest` — manifest schema + validation.
 - `caption-burn` — subtitle generation/burn-in.
