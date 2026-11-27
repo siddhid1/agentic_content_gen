@@ -184,3 +184,9 @@ Append newest last. Format per AGENTS.md.
 - Fix: snap_bounds.py --room-tone 0.5 (land inside the pause, not at its edge); fade-out 0.15s -> 0.3s; skill §5 updated.
 - Result: 5/5 re-cut, tails now ~-19dB mean decaying signal, A/V drift ≤0.033s. Manifest + skill updated.
 - Probe lesson (from editor): tail-check with -ss BEFORE -i falsely reads -91dB (fast-seek artifact); always -ss AFTER -i for tail probes.
+
+## 2026-11-27 — Gap-rule ends replace waveform hunt (zksgMtoEB3Y re-cut v3)
+- Rule: G = next-sentence start - last-sentence end; G>=10s -> +1s; G<10s -> midpoint (capped +1.5s); overlap -> +0.2s. Implemented as snap_bounds.py --gap-rule. Starts unchanged (hook onsets).
+- Result: 5/5 re-cut, A/V drift ≤0.03s. Ranks 3+5 tightened vs room-tone version (old logic had crossed into next sentence). Tails decay to silence via 0.3s fade.
+- Probe lesson #2 (from editor): volumedetect under output-seeking measures CUMULATIVE audio from 0 — extract window to wav first, then measure. Recorded in recipes.
+- Open: clip_05 starts with ~0.5s soft lead-in (onset snap caught sub-threshold sound pre-voice). Start behavior frozen for this round.

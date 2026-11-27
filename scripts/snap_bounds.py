@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Snap clip boundaries to waveform silences (semantic + acoustic).
+"""Snap clip boundaries (semantic + acoustic).
 
 Given a transcript and semantic start/end times, extends the end through the
-spoken segment, then lands inside the next real pause (trailing room tone);
-pulls the start forward to the hook's speech onset. Outputs JSON {start, end}.
+spoken segment, then lands inside the next real pause (trailing room tone)
+-- or, with --gap-rule, applies the transcript-only gap rule and retires the
+waveform hunt for ends. Pulls the start forward to the hook's speech onset.
+Outputs JSON {start, end} in seconds.
 
 Usage:
   snap_bounds.py --audio <wav/mp4> --audio-offset <s> --transcript transcript.json \\
-      --start 00:04:16 --end 00:04:40 [--min-silence 0.3]
+      --start 00:04:16 --end 00:04:40 [--min-silence 0.15] [--gap-rule]
 --audio-offset: where <audio> starts relative to transcript time (for padded slices).
 """
 import argparse
 import json
 import re
 import subprocess
-import sys
 
 
 def to_s(t):
@@ -35,7 +36,7 @@ def detect_silences(audio, min_d):
         ["ffmpeg", "-nostdin", "-v", "info", "-i", audio, "-af", f"silencedetect=noise=-30dB:d={min_d}",
          "-f", "null", "-"],
         capture_output=True, text=True)
-    starts, intervals, cur = [], [], None
+    intervals, cur = [], None
     for line in p.stderr.splitlines():
         m = re.search(r"silence_start: ([\d.]+)", line)
         if m:
@@ -60,15 +61,23 @@ def main():
                     help="detection floor: inter-word gaps are 0.15-0.25s")
     ap.add_argument("--min-silence-end", type=float, default=0.25,
                     help="a clip may only end in a real pause this long or more")
-    ap.add_argument("--room-tone", type=float, default=0.5,
-                    help="seconds of natural pause to keep after the last word "
-                         "(landing inside room tone, not at its edge)")
     ap.add_argument("--search-end", type=float, default=1.0,
                     help="max seconds past semantic end to accept a silence "
                          "(speech here is near-continuous; farther silences are mid-next-thought)")
     ap.add_argument("--search-start", type=float, default=3.0,
                     help="max seconds before semantic start to hunt for speech onset")
     ap.add_argument("--pad", type=float, default=0.2)
+    ap.add_argument("--room-tone", type=float, default=0.5,
+                    help="seconds of natural pause to keep after the last word "
+                         "(landing inside room tone, not at its edge)")
+    ap.add_argument("--gap-rule", action="store_true",
+                    help="transcript-only end rule (no waveform): G = next-sentence "
+                         "start - last-sentence end; G >= --gap-big -> end+pad; "
+                         "G < --gap-big -> midpoint; G <= 0 -> small pad")
+    ap.add_argument("--gap-big", type=float, default=10.0)
+    ap.add_argument("--gap-big-pad", type=float, default=1.0)
+    ap.add_argument("--gap-cap", type=float, default=1.5,
+                    help="max extension past the last sentence end (midpoint capped)")
     a = ap.parse_args()
 
     segs = load_segments(a.transcript)
@@ -77,25 +86,45 @@ def main():
 
     # --- semantic end: cover the whole spoken segment containing `end`
     containing = [s for s in segs if s[0] < e0 < s[1]]
-    sem_end = (containing[0][1] if containing else e0) + a.pad
+    seg_end = containing[0][1] if containing else e0
+    sem_end = seg_end + a.pad
+    # next sentence outside the candidate
+    following = [s for s in segs
+                 if s[0] >= seg_end - 1e-6 and not (containing and s == containing[0])]
+    next_start = following[0][0] if following else None
 
-    # --- acoustic end: first silence starting near/after sem_end.
-    # Land INSIDE the pause (trailing room tone), not at its edge: ending at
-    # the exact stop of speech + digital silence reads as a chop. Keep up to
-    # --room-tone of the pause, never running into the next onset.
     sils = detect_silences(a.audio, a.min_silence)
-    crisp_end, how_end = sem_end, "semantic+pad"
-    for (ss, se, dur) in sils:
-        ss_t, se_t = ss + off, se + off
-        if dur >= a.min_silence_end and ss_t >= sem_end - 0.5:
-            if ss_t <= sem_end + a.search_end:
-                room = min(a.room_tone, dur - 0.05)
-                if room >= 0.2:
-                    crisp_end = round(ss_t + room, 2)
-                    how_end = f"room-tone@{ss_t:.2f}s+{room:.2f}"
-                else:
-                    crisp_end, how_end = sem_end, "semantic+pad"
-            break
+
+    if a.gap_rule and next_start is not None:
+        # --- transcript-only gap rule (waveform retired for ends)
+        g = next_start - seg_end
+        if g >= a.gap_big:
+            crisp_end = round(seg_end + a.gap_big_pad, 2)
+            how_end = f"gap-rule:big-gap({g:.1f}s)->+{a.gap_big_pad}s"
+        elif g <= 0:
+            crisp_end = round(seg_end + 0.2, 2)
+            how_end = "gap-rule:overlap->+0.2s"
+        else:
+            crisp_end = round(min((seg_end + next_start) / 2, seg_end + a.gap_cap), 2)
+            capped = " (capped)" if g / 2 > a.gap_cap else ""
+            how_end = f"gap-rule:midpoint({g:.2f}s){capped}"
+    else:
+        # --- acoustic end: first silence starting near/after sem_end.
+        # Land INSIDE the pause (trailing room tone), not at its edge: ending at
+        # the exact stop of speech + digital silence reads as a chop. Keep up to
+        # --room-tone of the pause, never running into the next onset.
+        crisp_end, how_end = sem_end, "semantic+pad"
+        for (ss, se, dur) in sils:
+            ss_t = ss + off
+            if dur >= a.min_silence_end and ss_t >= sem_end - 0.5:
+                if ss_t <= sem_end + a.search_end:
+                    room = min(a.room_tone, dur - 0.05)
+                    if room >= 0.2:
+                        crisp_end = round(ss_t + room, 2)
+                        how_end = f"room-tone@{ss_t:.2f}s+{room:.2f}"
+                    else:
+                        crisp_end, how_end = sem_end, "semantic+pad"
+                break
 
     # --- semantic start: if `start` falls inside a segment, the clean hook is
     # usually the NEXT segment's onset (don't drag in the previous sentence's tail)
