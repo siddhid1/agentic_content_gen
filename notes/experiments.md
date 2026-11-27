@@ -144,3 +144,9 @@ Append newest last. Format per AGENTS.md.
 - Result: media/out/2026-11-27-zksgMtoEB3Y/clip_01..05.mp4 (15s/28s/24s/41s/45s, 2-12MB), all 1080x1920 h264+aac, AV drift 0.00s. Manifest edits[]+outputs[] filed, clips.json artifact written. Wall ~4min editor + ~1min transcribe.
 - What worked / didn't: full agent chain (extractor→analyst→editor delegation) worked first try; 1080p source = soft upscale (vs 4K sharp last job). Center crop only, no face-track.
 - Follow-up: captions/burn-in + face-tracked crops still future skills.
+
+## 2026-11-27 — Abrupt clip ends fixed with waveform-snapped bounds (0GISrdSHUuk)
+- Problem: all 5 clips cut mid-word — analyst timestamps land inside whisper's final segment (final word runs 80–600ms past). Worst: clip_05 ended on dangling "you."
+- Fix: `scripts/snap_bounds.py` (new): semantic cover-the-segment + `silencedetect` snap. Rules learned the hard way: tight silence window (+1s, pauses ≥0.25s — farther silences are mid-next-thought); starts snap FORWARD to hook onset within +1.5s (never drag previous-sentence tail); detection floor `-30dB:0.15s`; `-nostdin` everywhere (ffmpeg eats heredocs); pad downloads head -2s/tail +6s.
+- New bounds: c1 00:04:16.85–00:04:40.80, c2 00:06:21.08–00:06:40.35, c3 00:00:21.28–00:00:40.36, c4 00:06:46.52–00:07:18.34 (true breath pause), c5 00:02:19.35–00:02:39.24. Micro-fades `afade in 0.02s / out 0.15s`.
+- Re-cut all 5 from padded sections; A/V ≤0.04s on all five. `clips.json` keeps analyst + snapped bounds (`bound_snap` block); manifest `edits[]` records method. Recipe added to `ffmpeg-edit` skill §5.
