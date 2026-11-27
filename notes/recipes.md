@@ -59,3 +59,12 @@ ffprobe -v error -show_format -show_streams -of json <file>
 # -n = never overwrite per AGENTS.md
 ffmpeg -n -i in.mp4 -c:v libx264 -crf 20 -preset veryfast -c:a aac -b:a 160k -movflags +faststart out.mp4
 ```
+
+## Tail/head audio probes (measure waveform energy honestly)
+```bash
+# NEVER: ffmpeg -ss AFTER -i ... -af volumedetect (measures cumulative audio from 0 — lies)
+# NEVER TRUST: -ss BEFORE -i for tail windows (fast-seek can land past EOF — reads false silence)
+# ALWAYS: extract the window to wav first, then measure:
+ffmpeg -nostdin -v error -sseof -1.0 -i clip.mp4 -ar 16000 -ac 1 -c:a pcm_s16le /tmp/opencode/tail.wav -y
+ffmpeg -nostdin -v info -i /tmp/opencode/tail.wav -af volumedetect -f null - 2>&1 | grep -E "mean_volume|max_volume"
+```
