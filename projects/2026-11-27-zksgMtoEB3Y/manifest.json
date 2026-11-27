@@ -1,0 +1,115 @@
+{
+  "edits": [
+    {
+      "type": "crop",
+      "aspect": "9:16",
+      "strategy": "center"
+    },
+    {
+      "type": "encode",
+      "video": "h264 crf20 veryfast",
+      "audio": "aac 160k",
+      "scale": "1080x1920",
+      "flags": "+faststart"
+    }
+  ],
+  "job_id": "2026-11-27-zksgMtoEB3Y",
+  "outputs": [
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_01.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 15.0,
+      "rank": 1
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_02.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 28.0,
+      "rank": 2
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_03.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 24.0,
+      "rank": 3
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_04.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 41.0,
+      "rank": 4
+    },
+    {
+      "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_05.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 45.0,
+      "rank": 5
+    }
+  ],
+  "segments": [
+    {
+      "start": "00:00:00",
+      "end": "00:00:15",
+      "label": "hook",
+      "reason": "Instant hook + perfect one-liner closer. Contrarian, quotable, zero context needed.",
+      "hook": "you have a productivity hack, an easy productivity hack, instead of spending time",
+      "title": "Stop waiting to feel ready. Starting IS the hack.",
+      "rank": 1
+    },
+    {
+      "start": "00:03:28",
+      "end": "00:03:56",
+      "label": "one-liner",
+      "reason": "Brutal honesty + no-shortcuts refrain. High recognition energy; highly quotable (profanity).",
+      "hook": "you that I absolutely adore. It just takes work, shit loads and shit loads of work. Every time I",
+      "title": "No shortcuts for you. The work just needs doing.",
+      "rank": 2
+    },
+    {
+      "start": "00:06:22",
+      "end": "00:06:46",
+      "label": "one-liner",
+      "reason": "Integrity gut-punch: even praise feels hollow if you cut corners. Send-to-a-friend energy.",
+      "hook": "well, and even if everyone else says, it's great, but I'll know. And it'll then rob me of all of the",
+      "title": "But I'LL know. That's why I don't cut corners.",
+      "rank": 3
+    },
+    {
+      "start": "00:01:50",
+      "end": "00:02:31",
+      "label": "story",
+      "reason": "Waiter-with-no-notepad story proving brain remembers open loops. Surprise psychology + humor.",
+      "hook": "So the zygonic effect was a study originally done on servers in restaurants.",
+      "title": "Waiters remember everything... until the bill is paid?! (Zeigarnik effect)",
+      "rank": 4
+    },
+    {
+      "start": "00:09:06",
+      "end": "00:09:51",
+      "label": "twist",
+      "reason": "Reframe: one person says work, other hears pain. Deep contrarian twist on definition.",
+      "hook": "our successful head of them or whatever, is that both people, one person says the word work and",
+      "title": "You don't hate work. You hate YOUR definition of it.",
+      "rank": 5
+    }
+  ],
+  "source": {
+    "duration_s": 599,
+    "id": "zksgMtoEB3Y",
+    "path": "media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav",
+    "title": "You Can Have Everything You Want in 90 Days",
+    "uploader": "MoreMozi",
+    "url": "https://www.youtube.com/watch?v=zksgMtoEB3Y"
+  },
+  "transcripts": [
+    {
+      "json": "media/work/2026-11-27-zksgMtoEB3Y/transcript.json",
+      "model": "models/ggml-base.en.bin",
+      "segments": 111,
+      "srt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.srt",
+      "txt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.txt",
+      "vtt": "media/work/2026-11-27-zksgMtoEB3Y/transcript.vtt",
+      "words": 1992
+    }
+  ]
+}

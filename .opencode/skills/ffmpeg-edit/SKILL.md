@@ -46,4 +46,14 @@ ffprobe -v error -show_entries stream=width,height,duration,codec_name -of defau
 # Expect 1080x1920, h264 + aac. Then compare audio vs video stream durations — must match within ~0.05s.
 ```
 
+### 5. Crisp boundaries: snap to the waveform, then micro-fade
+
+Analyst timestamps land mid-word (whisper segments run past them). Never cut on them directly:
+
+1. Extend each end through the full final whisper segment (`scripts/snap_bounds.py` does semantic + `silencedetect`); snap each start forward to the hook's speech onset.
+2. Detection floor `-30dB:0.15s` (inter-word gaps); only end in pauses ≥0.25s within +1s, else semantic end + pad.
+3. Always add micro-fades: `-af "afade=t=in:st=0:d=0.02,afade=t=out:st=<D-0.15>:d=0.15"`.
+4. Always `-nostdin` on ffmpeg inside any stdin-fed loop (it eats heredocs).
+5. Pad downloads head -2s / tail +6s (`yt_segment.sh --segments`) so snapped bounds have media to cut from.
+
 Report per clip: output path, size, wall-clock encode time, resolution/codec check, A/V drift.

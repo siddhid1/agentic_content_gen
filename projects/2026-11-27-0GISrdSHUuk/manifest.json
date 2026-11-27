@@ -11,6 +11,12 @@
       "v": "libx264 crf20 veryfast",
       "a": "aac 160k",
       "flags": "faststart"
+    },
+    {
+      "type": "bound_snap",
+      "tool": "scripts/snap_bounds.py",
+      "fade_out_s": 0.15,
+      "fade_in_s": 0.02
     }
   ],
   "job_id": "2026-11-27-0GISrdSHUuk",
@@ -19,31 +25,31 @@
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_01.mp4",
       "spec": "1080x1920, h264, aac",
       "from_section_s": "256-280",
-      "approx_duration_s": 24
+      "approx_duration_s": 23.95
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_02.mp4",
       "spec": "1080x1920, h264, aac",
       "from_section_s": "381-400",
-      "approx_duration_s": 19
+      "approx_duration_s": 19.27
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_03.mp4",
       "spec": "1080x1920, h264, aac",
       "from_section_s": "21-40",
-      "approx_duration_s": 19
+      "approx_duration_s": 19.08
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_04.mp4",
       "spec": "1080x1920, h264, aac",
       "from_section_s": "406-438",
-      "approx_duration_s": 32
+      "approx_duration_s": 31.82
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_05.mp4",
       "spec": "1080x1920, h264, aac",
       "from_section_s": "139-159",
-      "approx_duration_s": 20
+      "approx_duration_s": 19.89
     }
   ],
   "segments": [

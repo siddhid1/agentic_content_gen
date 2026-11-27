@@ -127,3 +127,20 @@ Append newest last. Format per AGENTS.md.
 - What: `.opencode/agents/editor.md` (mode subagent, shell for yt-dlp/ffmpeg/ffprobe, NO edit tool — reports structured JSON back, orchestrator files manifest) + `.opencode/skills/ffmpeg-edit/SKILL.md` (section fetch, accurate trims, 9:16 center crop, review-draft encode, ffprobe verification).
 - Scope: clipping only. Subtitle burn-in, transitions, face-tracked crops explicitly future — new skills first, no improvised filters.
 - AGENTS.md updated: editor row live, ffmpeg-edit live, agenda items 3 and 7 updated. First real delegation pending (next clip batch).
+
+## 2026-11-27 — extractor zksgMtoEB3Y: full audio + base.en transcript
+- Goal: full transcript of "You Can Have Everything You Want in 90 Days" (MoreMozi, 599s) for 5-clip selection, no timestamps yet.
+- Command / approach: `scripts/yt_segment.sh --url "https://www.youtube.com/watch?v=zksgMtoEB3Y" --full --reason "need full transcript for 5-clip selection, no timestamps yet - user request 2026-11-27" --audio-only` (full AUDIO, not video — segments-first policy; video sections come after analyst picks timestamps). Then `ffmpeg -n -i media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav -ar 16000 -ac 1 -c:a pcm_s16le media/work/2026-11-27-zksgMtoEB3Y/audio16k.wav`, then `scripts/whisper_transcribe.sh --input .../audio16k.wav --outdir media/work/2026-11-27-zksgMtoEB3Y --model models/ggml-base.en.bin` (note: --model takes a path, `base.en` alone errors). Subs best-effort: en-orig auto-subs fetched (101KB .vtt) alongside manual-en attempt.
+- Result (output path, duration, size, time taken): media/raw/zksgMtoEB3Y/zksgMtoEB3Y.wav 598.69s/110M (fetch ~11s incl. challenge-solver warnings, n-challenge unsolved but audio format 251-7 succeeded); audio16k.wav 19M; transcript.{txt(1992 words),srt,vtt,json} 111 segments, single-pass whisper base.en ~50s wall (16 threads). Manifest: projects/2026-11-27-zksgMtoEB3Y/manifest.json.
+- What worked / what didn't: worked — audio-first full fetch + single-pass transcribe for sub-30min input; en-orig subs succeeded. Didn't — `--model base.en` rejected (script needs full path models/ggml-base.en.bin); yt-dlp JS-challenge warnings (deno/node remote components skipped) but non-fatal.
+- Follow-up: analyst mines transcript.json (111 segs) for 5 clip candidates → editor fetches video sections.
+
+## 2026-11-27 — zksgMtoEB3Y 5 clips end-to-end (extractor→analyst→editor)
+- Goal: 5 reels from "You Can Have Everything You Want in 90 Days" (MoreMozi, 599s).
+- Command / approach:
+  - extractor: audio-only full WAV (110M) → normalize 16k mono → whisper base.en single pass ~50s → 111 segments, 1992 words.
+  - analyst: subjective-v1, 5 non-overlapping 15-45s candidates spread 0:00-9:51, hooks verified verbatim.
+  - editor: sections-only video fetch (1080p source, soft upscale to 1080x1920) → `crop=ih*9/16:ih,scale=1080:1920` + libx264 crf20 veryfast / aac 160k + faststart ×5.
+- Result: media/out/2026-11-27-zksgMtoEB3Y/clip_01..05.mp4 (15s/28s/24s/41s/45s, 2-12MB), all 1080x1920 h264+aac, AV drift 0.00s. Manifest edits[]+outputs[] filed, clips.json artifact written. Wall ~4min editor + ~1min transcribe.
+- What worked / didn't: full agent chain (extractor→analyst→editor delegation) worked first try; 1080p source = soft upscale (vs 4K sharp last job). Center crop only, no face-track.
+- Follow-up: captions/burn-in + face-tracked crops still future skills.
