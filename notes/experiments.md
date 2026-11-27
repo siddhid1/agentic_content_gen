@@ -178,3 +178,9 @@ Append newest last. Format per AGENTS.md.
 - 0GISrdSHUuk: 165 segs → 5 candidates → 5 clips (14.7–57.3s), 4K source = sharp downscale, all drift ≤0.038s.
 - zksgMtoEB3Y: 111 segs → 5 candidates → 5 clips (14.7–54s), 1080p source = soft upscale (noted). Editor caught truncated section download at verification (drift 14.8s), re-fetched, re-snapped, re-encoded clean — recipe earns its keep.
 - FlibCSZ93gM killed per user; not re-run.
+
+## 2026-11-27 — Room-tone landings fix abrupt clip ends (zksgMtoEB3Y re-cut)
+- Diagnosis: v1 tails measured -91dB (digital silence) — bounds were correct but endings felt chopped (speech-stop + nothing).
+- Fix: snap_bounds.py --room-tone 0.5 (land inside the pause, not at its edge); fade-out 0.15s -> 0.3s; skill §5 updated.
+- Result: 5/5 re-cut, tails now ~-19dB mean decaying signal, A/V drift ≤0.033s. Manifest + skill updated.
+- Probe lesson (from editor): tail-check with -ss BEFORE -i falsely reads -91dB (fast-seek artifact); always -ss AFTER -i for tail probes.
