@@ -90,7 +90,7 @@
   "edits": [
     {
       "type": "bound_snap",
-      "tool": "scripts/snap_bounds.py --gap-rule"
+      "tool": "scripts/snap_bounds.py --gap-rule --words-json"
     },
     {
       "type": "crop",
@@ -110,42 +110,42 @@
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_01.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 15.4,
-      "av_drift_s": 0.0,
+      "approx_duration_s": 15.12,
+      "av_drift_s": 0.013,
       "source_section": "0-21",
-      "size_mb": 1.92
+      "size_mb": 1.88
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_02.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 17.54,
-      "av_drift_s": 0.0067,
+      "approx_duration_s": 17.18,
+      "av_drift_s": 0.013,
       "source_section": "206-230",
-      "size_mb": 2.01
+      "size_mb": 1.99
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_03.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 53.28,
+      "approx_duration_s": 52.98,
       "av_drift_s": 0.02,
       "source_section": "108-169",
-      "size_mb": 9.03
+      "size_mb": 8.98
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_04.mp4",
       "spec": "1080x1920, h264, aac",
       "approx_duration_s": 20.57,
-      "av_drift_s": 0.0033,
+      "av_drift_s": 0.003,
       "source_section": "330-358",
       "size_mb": 5.1
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_05.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 22.93,
-      "av_drift_s": 0.03,
+      "approx_duration_s": 23.49,
+      "av_drift_s": 0.023,
       "source_section": "536-568",
-      "size_mb": 5.01
+      "size_mb": 5.15
     }
   ]
 }

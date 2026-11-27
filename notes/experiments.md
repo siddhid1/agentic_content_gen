@@ -190,3 +190,8 @@ Append newest last. Format per AGENTS.md.
 - Result: 5/5 re-cut, A/V drift ≤0.03s. Ranks 3+5 tightened vs room-tone version (old logic had crossed into next sentence). Tails decay to silence via 0.3s fade.
 - Probe lesson #2 (from editor): volumedetect under output-seeking measures CUMULATIVE audio from 0 — extract window to wav first, then measure. Recorded in recipes.
 - Open: clip_05 starts with ~0.5s soft lead-in (onset snap caught sub-threshold sound pre-voice). Start behavior frozen for this round.
+
+## 2026-11-27 — Word-anchored gap-rule ends (zksgMtoEB3Y re-cut v4)
+- Change: snap_bounds.py --words-json (anchor to last word token, not segment end) + gap-cap 1.5 -> 0.6. New tokens_full.json via whisper --output-json-full (~47s).
+- Result: 5/5 re-cut, A/V drift ≤0.023s. Clip_01 tail fixed (ends on speech + fade, max -20.6dB).
+- Caveat (editor-verified): word tokens ALSO overshoot true speech end by ~1s (clip_02 token claims 16.58, audio silent from ~15.5). Clips 2-5 carry 1.5-2s airy tails. Next step if wanted: acoustic clamp on the word anchor (silence-detect pull-back) — parked, user dropped waveform for ends.

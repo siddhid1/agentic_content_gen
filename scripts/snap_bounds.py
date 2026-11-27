@@ -76,8 +76,12 @@ def main():
                          "G < --gap-big -> midpoint; G <= 0 -> small pad")
     ap.add_argument("--gap-big", type=float, default=10.0)
     ap.add_argument("--gap-big-pad", type=float, default=1.0)
-    ap.add_argument("--gap-cap", type=float, default=1.5,
-                    help="max extension past the last sentence end (midpoint capped)")
+    ap.add_argument("--gap-cap", type=float, default=0.6,
+                    help="max extension past the last word end (midpoint capped; "
+                         "longer tails are dead air)")
+    ap.add_argument("--words-json", default=None,
+                    help="whisper --output-json-full file: anchor the end to the last "
+                         "word token instead of the (overshooting) segment end")
     a = ap.parse_args()
 
     segs = load_segments(a.transcript)
@@ -93,6 +97,34 @@ def main():
                  if s[0] >= seg_end - 1e-6 and not (containing and s == containing[0])]
     next_start = following[0][0] if following else None
 
+    if a.words_json:
+        # --- word anchor: whisper segment ends overshoot actual speech; use the
+        # last content token (skip [_BEG_]/[_END_]/timing tokens) near the end.
+        try:
+            wd = json.load(open(a.words_json))["transcription"]
+            toks = []
+            for ws in wd:
+                for tok in ws.get("tokens", []):
+                    tx = tok.get("text", "")
+                    if tx.startswith("[_"):
+                        continue
+                    toff = tok.get("offsets", {})
+                    if "from" in toff and "to" in toff and toff["from"] < e0 * 1000 + 500:
+                        toks.append((toff["from"] / 1000.0, toff["to"] / 1000.0))
+            if toks:
+                w_end = max(t for _, t in toks)
+                if w_end > e0 - 5.0:  # sanity: must be near the analyst end
+                    seg_end = w_end
+                    how_anchor = f"word@{w_end:.2f}s"
+                else:
+                    how_anchor = "word-fallback(seg)"
+            else:
+                how_anchor = "word-fallback(seg)"
+        except (OSError, KeyError, ValueError) as ex:
+            how_anchor = f"word-error({ex}):fallback(seg)"
+    else:
+        how_anchor = "segment"
+
     sils = detect_silences(a.audio, a.min_silence)
 
     if a.gap_rule and next_start is not None:
@@ -100,14 +132,14 @@ def main():
         g = next_start - seg_end
         if g >= a.gap_big:
             crisp_end = round(seg_end + a.gap_big_pad, 2)
-            how_end = f"gap-rule:big-gap({g:.1f}s)->+{a.gap_big_pad}s"
+            how_end = f"gap-rule:big-gap({g:.1f}s)->+{a.gap_big_pad}s [{how_anchor}]"
         elif g <= 0:
             crisp_end = round(seg_end + 0.2, 2)
-            how_end = "gap-rule:overlap->+0.2s"
+            how_end = f"gap-rule:overlap->+0.2s [{how_anchor}]"
         else:
             crisp_end = round(min((seg_end + next_start) / 2, seg_end + a.gap_cap), 2)
             capped = " (capped)" if g / 2 > a.gap_cap else ""
-            how_end = f"gap-rule:midpoint({g:.2f}s){capped}"
+            how_end = f"gap-rule:midpoint({g:.2f}s){capped} [{how_anchor}]"
     else:
         # --- acoustic end: first silence starting near/after sem_end.
         # Land INSIDE the pause (trailing room tone), not at its edge: ending at
