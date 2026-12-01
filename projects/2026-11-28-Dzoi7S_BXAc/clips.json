@@ -1,0 +1,58 @@
+{
+  "job_id": "2026-11-28-Dzoi7S_BXAc",
+  "url": "https://www.youtube.com/watch?v=Dzoi7S_BXAc",
+  "title": "GTA co-creator on GTA 4 writing process | Dan Houser and Lex Fridman",
+  "duration_s": 568,
+  "candidates": [
+    {
+      "rank": 1,
+      "start": "00:06:44",
+      "end": "00:07:30",
+      "duration_s": 46,
+      "label": "story",
+      "hook": "You remember, during the war, we did some bad things, and bad things happened to us.",
+      "rationale": "Niko Bellic's most iconic line recited by his creator, then Dan explains the character's tragic arc — a war veteran escaping trauma only to be dragged back into violence. Goosebumps-tier moment for any GTA fan. The 'war is where the young and stupid are tricked by the old and bitter into killing each other' line is endlessly quotable.",
+      "title": "GTA 4's creator recites Niko Bellic's darkest line"
+    },
+    {
+      "rank": 2,
+      "start": "00:00:57",
+      "end": "00:01:26",
+      "duration_s": 29,
+      "label": "story",
+      "hook": "I wasn't sure if I was happy. I was going through a lot of personal dramas",
+      "rationale": "Dan Houser reveals he was 'single and miserable' while writing GTA 4, explaining why the game turned out so dark. Vulnerable personal confession from the mind behind a cultural juggernaut — perfect 'the art reflects the artist' moment that fans will screenshot and caption.",
+      "title": "Dan Houser was 'single and miserable' while writing GTA 4 — that's why it's so dark"
+    },
+    {
+      "rank": 3,
+      "start": "00:04:25",
+      "end": "00:04:57",
+      "duration_s": 32,
+      "label": "story",
+      "hook": "and worry and worry and worry, and they're also writing as a, as a Serbian immigrant, and I was an",
+      "rationale": "Dan admits he's an immigrant but not Serbian, struggling to capture Niko's experience authentically, then describes the breakthrough moment — hammering away at a keyboard late at night until one turn of phrase makes a character 'come alive.' Relatable creative-struggle energy for writers, game devs, and artists.",
+      "title": "How Dan Houser found Niko Bellic's voice — late at night, hammering at a keyboard"
+    },
+    {
+      "rank": 4,
+      "start": "00:06:08",
+      "end": "00:06:44",
+      "duration_s": 36,
+      "label": "twist",
+      "hook": "experiences and how harrowing they were. And I was like, this is, can I make this work",
+      "rationale": "Dan reveals he was genuinely scared GTA 4's war-trauma writing was too dark for a video game — 'it's very different from stuff you normally see in games' — but decided to push through. The payoff: 'we've now got comedy and tragedy in the game with this character. Now it's working.' A masterclass in creative risk-taking.",
+      "title": "Dan Houser was scared GTA 4 was 'too much' for a video game"
+    },
+    {
+      "rank": 5,
+      "start": "00:07:46",
+      "end": "00:08:26",
+      "duration_s": 40,
+      "label": "one-liner",
+      "hook": "Grand Theft Auto series. What of all the characters you've written in Grand Theft Auto would",
+      "rationale": "Lex asks Dan to pick his best GTA character. Dan calls Niko 'the most innovative protagonist' but admits 'he might be too nice' — a surprising take from the creator. Perfect clip for the GTA debate community (Niko vs CJ vs Trevor vs Michael).",
+      "title": "Dan Houser says Niko Bellic is the 'most innovative' GTA protagonist — but maybe 'too nice'"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "job_id": "2026-11-28-Dzoi7S_BXAc",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=Dzoi7S_BXAc",
+    "title": "GTA co-creator on GTA 4 writing process | Dan Houser and Lex Fridman",
+    "duration_s": 568,
+    "audio_path": "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc.wav",
+    "info_json": "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc.info.json",
+    "video_sections": [
+      "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc_55-92.mp4",
+      "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc_263-303.mp4",
+      "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc_366-456.mp4",
+      "media/raw/Dzoi7S_BXAc/Dzoi7S_BXAc_464-512.mp4"
+    ]
+  },
+  "transcripts": [
+    {
+      "srt": "media/work/2026-11-28-Dzoi7S_BXAc/transcript.srt",
+      "json": "media/work/2026-11-28-Dzoi7S_BXAc/transcript.json",
+      "model": "models/ggml-base.en.bin"
+    }
+  ],
+  "segments": [
+    {
+      "rank": 1,
+      "start": "00:06:44",
+      "end": "00:07:30",
+      "snapped_bounds_s": [405.31, 451.14],
+      "label": "story",
+      "title": "GTA 4's creator recites Niko Bellic's darkest line",
+      "reason": "Niko Bellic's most iconic line recited by his creator, then Dan explains the character's tragic arc."
+    },
+    {
+      "rank": 2,
+      "start": "00:00:57",
+      "end": "00:01:26",
+      "snapped_bounds_s": [56.1, 87.18],
+      "label": "story",
+      "title": "Dan Houser was 'single and miserable' while writing GTA 4 — that's why it's so dark",
+      "reason": "Vulnerable personal confession explaining why GTA 4 turned out so dark."
+    },
+    {
+      "rank": 3,
+      "start": "00:04:25",
+      "end": "00:04:57",
+      "snapped_bounds_s": [264.95, 297.5],
+      "label": "story",
+      "title": "How Dan Houser found Niko Bellic's voice — late at night, hammering at a keyboard",
+      "reason": "Creative struggle of writing a Serbian immigrant and the breakthrough moment."
+    },
+    {
+      "rank": 4,
+      "start": "00:06:08",
+      "end": "00:06:44",
+      "snapped_bounds_s": [367.61, 405.06],
+      "label": "twist",
+      "title": "Dan Houser was scared GTA 4 was 'too much' for a video game",
+      "reason": "Fear that war-trauma writing was too dark for games, followed by the comedy + tragedy payoff."
+    },
+    {
+      "rank": 5,
+      "start": "00:07:46",
+      "end": "00:08:26",
+      "snapped_bounds_s": [466.08, 506.66],
+      "label": "one-liner",
+      "title": "Dan Houser says Niko Bellic is the 'most innovative' GTA protagonist — but maybe 'too nice'",
+      "reason": "Surprising take on Niko vs CJ, Michael, and Trevor for the GTA debate community."
+    }
+  ],
+  "edits": [
+    {
+      "type": "crop",
+      "aspect": "9:16",
+      "strategy": "center",
+      "resolution": "1080x1920",
+      "codec": "libx264 crf=20 preset=veryfast, aac 160k, movflags=+faststart",
+      "bounds": "transcript-only gap rule (snap_bounds.py), no fades"
+    }
+  ],
+  "outputs": [
+    {
+      "rank": 1,
+      "path": "media/out/2026-11-28-Dzoi7S_BXAc/clip_01.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 45.8,
+      "av_drift_s": 0.03,
+      "source_section": "366-456",
+      "size_mb": 8.84
+    },
+    {
+      "rank": 2,
+      "path": "media/out/2026-11-28-Dzoi7S_BXAc/clip_02.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 31.1,
+      "av_drift_s": 0.02,
+      "source_section": "55-92",
+      "size_mb": 5.56
+    },
+    {
+      "rank": 3,
+      "path": "media/out/2026-11-28-Dzoi7S_BXAc/clip_03.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 32.53,
+      "av_drift_s": 0.0167,
+      "source_section": "263-303",
+      "size_mb": 4.81
+    },
+    {
+      "rank": 4,
+      "path": "media/out/2026-11-28-Dzoi7S_BXAc/clip_04.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 37.43,
+      "av_drift_s": 0.0167,
+      "source_section": "366-456",
+      "size_mb": 7.68
+    },
+    {
+      "rank": 5,
+      "path": "media/out/2026-11-28-Dzoi7S_BXAc/clip_05.mp4",
+      "spec": "1080x1920, h264, aac",
+      "duration_s": 40.57,
+      "av_drift_s": 0.0133,
+      "source_section": "464-512",
+      "size_mb": 5.12
+    }
+  ]
+}

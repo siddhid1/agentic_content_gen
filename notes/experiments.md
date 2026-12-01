@@ -204,3 +204,15 @@ Append newest last. Format per AGENTS.md.
 - User verdict: pure gap midpoint is exactly right. snap_bounds.py rewritten: gap rule is the ONLY end method (waveform/room-tone/word-anchor code removed). ffmpeg-edit §2 rewritten to match: no fades, hard cuts.
 - Clips 02-05 re-cut pure-gap, bounds reproduced exactly, A/V drift ≤0.03s. Clip_01 (pure gap, no fade) approved as template.
 - Full Hormozi set now: 5/5 pure-gap hard cuts. Williamson set still on older method — same treatment on request.
+
+## 2026-11-28 — Dzoi7S_BXAc full pipeline (extract → analyst → editor, pure gap rule)
+- Goal: Generate 5 9:16 reel clips from `https://www.youtube.com/watch?v=Dzoi7S_BXAc` ("GTA co-creator on GTA 4 writing process | Dan Houser and Lex Fridman", 9:28, job_id `2026-11-28-Dzoi7S_BXAc`).
+- Command / approach: Audio-first full fetch via `scripts/yt_segment.sh --full --audio-only` → `scripts/whisper_transcribe.sh` (`ggml-base.en.bin`, single pass, 42.2s) → `analyst` subagent (5 ranked candidates, 29–46s) → `editor` subagent (padded video sections via `yt_segment.sh`, `snap_bounds.py` pure gap rule, 9:16 center crop `1080x1920` `libx264 crf=20 veryfast`, `aac 160k`).
+- Result: 5/5 clips in `media/out/2026-11-28-Dzoi7S_BXAc/clip_01.mp4`..`clip_05.mp4` (45.8s, 31.1s, 32.5s, 37.4s, 40.6s; total 33M; all `1080x1920 h264+aac`, A/V drift ≤ 0.03s). Manifest in `projects/2026-11-28-Dzoi7S_BXAc/manifest.json`.
+- What worked / what didn't: 1080p source (`616+251-1`) soft-upscaled to `1080x1920`; `PATH="/usr/bin:$PATH"` needed for `yt-dlp` because `~/.local/bin/yt-dlp` had a broken mise python3 path; Rank 5 `snap_bounds.py` fell back to `semantic` before section start so editor snapped start to detected speech onset at `466.08s`.
+- Follow-up: Ready for review.
+
+## 2026-12-01 — First YouTube upload via Data API v3 (zksgMtoEB3Y clip_01)
+- Auth: OAuth Desktop-app flow, scopes youtube.upload + youtube.readonly (upload-only scope fails channels.list — fixed). Channel "SD" verified. Test-mode tokens: re-auth weekly until consent screen leaves testing.
+- Upload: clip_01 (15.4s) -> Eq02DEbLKh0 (https://youtu.be/Eq02DEbLKh0), unlisted, 4s wall. Status uploaded/processing at file time. Quota spent: 1600 + ~2 reads.
+- Tooling: scripts/yt_upload.py + youtube-upload skill (.opencode + .agents mirrors). Secrets gitignored.

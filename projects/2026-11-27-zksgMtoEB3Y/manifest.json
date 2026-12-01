@@ -113,7 +113,11 @@
       "approx_duration_s": 15.4,
       "av_drift_s": 0.013,
       "source_section": "0-21",
-      "size_mb": 1.88
+      "size_mb": 1.88,
+      "video_id": "Eq02DEbLKh0",
+      "url": "https://youtu.be/Eq02DEbLKh0",
+      "privacy": "unlisted",
+      "yt_status": "uploaded/processing"
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_02.mp4",
