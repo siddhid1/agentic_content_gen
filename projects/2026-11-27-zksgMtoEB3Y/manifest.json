@@ -125,7 +125,11 @@
       "approx_duration_s": 17.18,
       "av_drift_s": 0.013,
       "source_section": "206-230",
-      "size_mb": 1.99
+      "size_mb": 1.99,
+      "video_id": "aKb1U15jDH4",
+      "url": "https://youtu.be/aKb1U15jDH4",
+      "privacy": "unlisted",
+      "yt_status": "verified"
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_03.mp4",
@@ -133,7 +137,11 @@
       "approx_duration_s": 52.98,
       "av_drift_s": 0.02,
       "source_section": "108-169",
-      "size_mb": 8.98
+      "size_mb": 8.98,
+      "video_id": "gtvdiY2xo5Y",
+      "url": "https://youtu.be/gtvdiY2xo5Y",
+      "privacy": "unlisted",
+      "yt_status": "verified"
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_04.mp4",
@@ -141,7 +149,11 @@
       "approx_duration_s": 20.57,
       "av_drift_s": 0.003,
       "source_section": "330-358",
-      "size_mb": 5.1
+      "size_mb": 5.1,
+      "video_id": "GiB3F39EHXk",
+      "url": "https://youtu.be/GiB3F39EHXk",
+      "privacy": "unlisted",
+      "yt_status": "verified"
     },
     {
       "path": "media/out/2026-11-27-zksgMtoEB3Y/clip_05.mp4",
@@ -149,7 +161,11 @@
       "approx_duration_s": 23.49,
       "av_drift_s": 0.023,
       "source_section": "536-568",
-      "size_mb": 5.15
+      "size_mb": 5.15,
+      "video_id": "yM3kxzFmiHI",
+      "url": "https://youtu.be/yM3kxzFmiHI",
+      "privacy": "unlisted",
+      "yt_status": "verified"
     }
   ]
 }

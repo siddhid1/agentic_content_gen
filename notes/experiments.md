@@ -221,3 +221,7 @@ Append newest last. Format per AGENTS.md.
 - New script scripts/yt_comments.py: commentThreads.list (100/page) + comments.list per reply thread. Needs youtube.force-ssl scope (upload+readonly insufficient) — added to both scripts, 3rd OAuth round, final scope set.
 - Result: 107 threads + 71 replies -> media/work/2026-11-27-zksgMtoEB3Y/comments.json. Top: "i open this vd instead of doing the work" (736 likes, 18 replies); 16-17hr days awe; book rec; anti-hustle take.
 - Use: future objective viral metrics (comment density/velocity per timestamp region) + audience language mining for titles/hooks.
+
+## 2026-12-01 — Batch upload: 5 more clips (quota-capped)
+- Uploaded unlisted: Hormozi 02 (aKb1U15jDH4), 03 (gtvdiY2xo5Y), 04 (GiB3F39EHXk), 05 (yM3kxzFmiHI) + Williamson 01 (O8T1Lvyfd04). 2 processed, 3 processing at verify time.
+- Quota day total ~9,650/10,000 (6 uploads + reads). REMAINING for tomorrow: Williamson 02-05.
