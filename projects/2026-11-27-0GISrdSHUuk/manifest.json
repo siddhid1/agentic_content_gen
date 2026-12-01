@@ -95,10 +95,22 @@
       "av_drift_s": 0.006,
       "source_section": "381.08-438.34",
       "size_mb": 20.4,
-      "video_id": "O8T1Lvyfd04",
-      "url": "https://youtu.be/O8T1Lvyfd04",
-      "privacy": "unlisted",
-      "yt_status": "verified"
+      "uploads": [
+        {
+          "account": "SD",
+          "video_id": "O8T1Lvyfd04",
+          "url": "https://youtu.be/O8T1Lvyfd04",
+          "privacy": "unlisted",
+          "yt_status": "verified"
+        },
+        {
+          "account": "Zico Park",
+          "video_id": "JIupY8REC7c",
+          "url": "https://youtu.be/JIupY8REC7c",
+          "privacy": "public",
+          "yt_status": "verified"
+        }
+      ]
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_02.mp4",
@@ -107,10 +119,22 @@
       "av_drift_s": 0.019,
       "source_section": "24.47-52.35",
       "size_mb": 10.2,
-      "video_id": "y5KYfs54vAc",
-      "url": "https://youtu.be/y5KYfs54vAc",
-      "privacy": "public",
-      "yt_status": "verified"
+      "uploads": [
+        {
+          "account": "SD",
+          "video_id": "y5KYfs54vAc",
+          "url": "https://youtu.be/y5KYfs54vAc",
+          "privacy": "public",
+          "yt_status": "verified"
+        },
+        {
+          "account": "Zico Park",
+          "video_id": "R_UK1Y2PMXU",
+          "url": "https://youtu.be/R_UK1Y2PMXU",
+          "privacy": "public",
+          "yt_status": "verified"
+        }
+      ]
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_03.mp4",
@@ -119,10 +143,22 @@
       "av_drift_s": 0.033,
       "source_section": "123.32-159.24",
       "size_mb": 13.3,
-      "video_id": "f7xnm4Bxm7g",
-      "url": "https://youtu.be/f7xnm4Bxm7g",
-      "privacy": "public",
-      "yt_status": "verified"
+      "uploads": [
+        {
+          "account": "SD",
+          "video_id": "f7xnm4Bxm7g",
+          "url": "https://youtu.be/f7xnm4Bxm7g",
+          "privacy": "public",
+          "yt_status": "verified"
+        },
+        {
+          "account": "Zico Park",
+          "video_id": "vbBxHzVNA84",
+          "url": "https://youtu.be/vbBxHzVNA84",
+          "privacy": "public",
+          "yt_status": "verified"
+        }
+      ]
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_04.mp4",
@@ -131,10 +167,22 @@
       "av_drift_s": 0.038,
       "source_section": "236.22-270.00",
       "size_mb": 12.4,
-      "video_id": "sW4LQHr_4SY",
-      "url": "https://youtu.be/sW4LQHr_4SY",
-      "privacy": "public",
-      "yt_status": "verified"
+      "uploads": [
+        {
+          "account": "SD",
+          "video_id": "sW4LQHr_4SY",
+          "url": "https://youtu.be/sW4LQHr_4SY",
+          "privacy": "public",
+          "yt_status": "verified"
+        },
+        {
+          "account": "Zico Park",
+          "video_id": "0E5Zb_3bhbE",
+          "url": "https://youtu.be/0E5Zb_3bhbE",
+          "privacy": "public",
+          "yt_status": "verified"
+        }
+      ]
     },
     {
       "path": "media/out/2026-11-27-0GISrdSHUuk/clip_05.mp4",
@@ -142,7 +190,16 @@
       "approx_duration_s": 26.19,
       "av_drift_s": 0.017,
       "source_section": "578.35-604.56",
-      "size_mb": 10.3
+      "size_mb": 10.3,
+      "uploads": [
+        {
+          "account": "Zico Park",
+          "video_id": "V5GZj9bYtoI",
+          "url": "https://youtu.be/V5GZj9bYtoI",
+          "privacy": "public",
+          "yt_status": "verified"
+        }
+      ]
     }
   ]
 }

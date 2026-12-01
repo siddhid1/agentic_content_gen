@@ -231,3 +231,8 @@ Append newest last. Format per AGENTS.md.
 - Found user's manual curl upload of clip_02 (luDmBR_kQaw 18:24) -> duplicate live; recommend deleting one in YT Studio.
 - Lesson: two separate ceilings — API quota (100 uploads/day/project) vs channel upload limit (~10/day new accounts, rolling). Batch planner must check both; API console alone misleads.
 - Remaining: Williamson 05 -> retry after channel-limit reset.
+
+## 2026-12-01 — Second channel onboarded + all 10 clips mirrored (Zico Park)
+- 2nd account authed (token-second.json, separate file). All 10 clips re-uploaded PUBLIC, driven from clips.json metadata. 10/10 landed, no channel-cap trip on Zico Park.
+- Manifest outputs[] migrated to uploads[] per-account records (SD vs Zico Park).
+- Pre-existing non-public videos on Zico Park left untouched.
