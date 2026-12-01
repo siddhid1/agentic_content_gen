@@ -236,3 +236,17 @@ Append newest last. Format per AGENTS.md.
 - 2nd account authed (token-second.json, separate file). All 10 clips re-uploaded PUBLIC, driven from clips.json metadata. 10/10 landed, no channel-cap trip on Zico Park.
 - Manifest outputs[] migrated to uploads[] per-account records (SD vs Zico Park).
 - Pre-existing non-public videos on Zico Park left untouched.
+
+## 2026-12-02 — extractor: 1m1bHTyTK3Y audio-first fetch + transcribe
+- Goal: fresh pipeline job 2026-12-02-1m1bHTyTK3Y, audio-first full (no timestamps yet) + base.en transcript.
+- Reason (full audio): fresh pipeline job, no timestamps yet — audio-only full for transcript-first clip selection. No video bytes fetched.
+- Command / approach: scripts/yt_segment.sh --full --reason "..." --audio-only (yt-dlp 2026.11.23 via ~/.local/bin); subs best-effort en-orig succeeded (58KB .vtt); ffmpeg normalize to 16k mono; scripts/whisper_transcribe.sh --model models/ggml-base.en.bin --lang en (single pass, 410s < 30min threshold).
+- Result: media/raw/1m1bHTyTK3Y/1m1bHTyTK3Y.wav (76M, 410.11s), .info.json + .en-orig.vtt; media/work/2026-12-02-1m1bHTyTK3Y/audio16k.wav (13M) + transcript.{txt,srt,vtt,json}; transcribe ~77s wall; 125 segments, 1285 words; manifest projects/2026-12-02-1m1bHTyTK3Y/manifest.json.
+- What worked: audio fetch ~6.5s; en-orig subs succeeded (manual en 429 avoided per skill); single-pass whisper, no chunking needed.
+- Spot-check: first seg 00:00:00 "women never do something just once" ✓; mid seg #62 00:04:35 "If she values you..." ✓; last seg 00:06:49 outro ✓. Note: one SRT entry (#18 ~00:57) has empty text; seg #100/#124 share outro line (likely repeated in video, not a merge bug).
+- Follow-up: analyst clip mining on transcript.json when requested.
+
+## 2026-12-02 — 1m1bHTyTK3Y pipeline complete, uploads queued (both channels capped)
+- Extract (125 segs, 77s) -> analyst (5 verified) -> editor (5 clips, drift ≤0.023s) -> rank2 start fixed to hook (66.6s, 16.97s).
+- Transcript corrupt 00:03:32+ (whisper loop); truths 5-6 unrecoverable with base.en. Back-half re-decode partially clean.
+- Uploads BLOCKED both accounts (uploadLimitExceeded, rolling ~10/day channel cap). 10 clips queued for retry post-reset. SD still owes Williamson-05 too.

@@ -1,0 +1,106 @@
+{
+  "artifact": "clip-candidates",
+  "artifact_version": 1,
+  "job_id": "2026-12-02-1m1bHTyTK3Y",
+  "generated_at_utc": "2026-12-01T00:00:00Z",
+  "video": {
+    "id": "1m1bHTyTK3Y",
+    "title": "If you were my Brother, I\u2019d share 6 Brutal Truths abt Women that you\u2019d need to know",
+    "uploader": "The Cool Therapist ",
+    "uploader_id": "@Cooltherapistt",
+    "channel": "The Cool Therapist ",
+    "channel_follower_count": 63500,
+    "upload_date": "20261010",
+    "timestamp": 1791643709,
+    "duration": 410,
+    "duration_string": "6:50",
+    "view_count": 1651380,
+    "like_count": 36588,
+    "comment_count": 2200,
+    "webpage_url": "https://www.youtube.com/watch?v=1m1bHTyTK3Y",
+    "categories": [
+      "Education"
+    ],
+    "tags": [],
+    "description": "",
+    "thumbnail": "https://i.ytimg.com/vi/1m1bHTyTK3Y/hqdefault.jpg"
+  },
+  "source_files": {
+    "audio": "media/raw/1m1bHTyTK3Y/1m1bHTyTK3Y.wav",
+    "info_json": "media/raw/1m1bHTyTK3Y/1m1bHTyTK3Y.info.json",
+    "auto_subs": "media/raw/1m1bHTyTK3Y/1m1bHTyTK3Y.en-orig.vtt",
+    "transcript": {
+      "audio16k": "media/work/2026-12-02-1m1bHTyTK3Y/audio16k.wav",
+      "json": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.json",
+      "model": "models/ggml-base.en.bin",
+      "segments": 125,
+      "srt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.srt",
+      "txt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.txt",
+      "vtt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.vtt",
+      "words": 1285
+    }
+  },
+  "analyst": {
+    "agent": "analyst",
+    "scoring": "subjective-v1",
+    "clip_count_requested": 5,
+    "min_s": 15,
+    "max_s": 60,
+    "verification": "orchestrator: no overlaps, within duration; transcript corrupt 00:03:32+ (whisper repetition loop) \u2014 candidates from usable 00:00-00:03:32 only",
+    "transcript_gap": "00:03:32-00:06:50 unusable, truths 5-6 missing"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "start": "00:00:00",
+      "end": "00:00:17",
+      "label": "hook",
+      "hook": "Okay, so the first one is women never do something just once.",
+      "rationale": "Strongest cold-open; quotable triplet, comment-bait.",
+      "title": "Truth #1: She never does it just once",
+      "duration_s": 17
+    },
+    {
+      "rank": 2,
+      "start": "00:01:06.6",
+      "end": "00:01:23.56",
+      "label": "twist",
+      "hook": "Second, women will hold a grudge against you for what they did.",
+      "rationale": "Contrarian flip with concrete examples; outrage + recognition.",
+      "title": "She will blame YOU for what she did",
+      "duration_s": 16.96,
+      "bound_method": "hook-sentence-start (analyst) + gap end",
+      "note": "v2: dropped 9s semantic-fallback lead-in"
+    },
+    {
+      "rank": 3,
+      "start": "00:01:49",
+      "end": "00:02:10",
+      "label": "one-liner",
+      "hook": "Third, don't stay with the woman you don't respect.",
+      "rationale": "Blunt advice + loneliness diagnosis; tag-a-friend energy.",
+      "title": "Don't stay with her if you don't respect her",
+      "duration_s": 21
+    },
+    {
+      "rank": 4,
+      "start": "00:02:32",
+      "end": "00:02:52",
+      "label": "story",
+      "hook": "Fourth, woman don't respect you, not because what you did, because who she really is, judge",
+      "rationale": "Judge-by-family take; high comment potential.",
+      "title": "Watch how she treats her father first",
+      "duration_s": 20
+    },
+    {
+      "rank": 5,
+      "start": "00:03:08",
+      "end": "00:03:32",
+      "label": "one-liner",
+      "hook": "because it's not your job to get her to like you. It's her own job to recognize your value.",
+      "rationale": "Most quotable line; self-contained payoff.",
+      "title": "It's NOT your job to make her like you",
+      "duration_s": 24
+    }
+  ]
+}

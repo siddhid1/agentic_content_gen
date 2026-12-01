@@ -1,0 +1,79 @@
+{
+  "edits": [],
+  "job_id": "2026-12-02-1m1bHTyTK3Y",
+  "outputs": [],
+  "segments": [
+    {
+      "rank": 1,
+      "start": "00:00:00",
+      "end": "00:00:17",
+      "duration_s": 17,
+      "label": "hook",
+      "hook": "Okay, so the first one is women never do something just once.",
+      "rationale": "Strongest cold-open; quotable triplet, comment-bait.",
+      "title": "Truth #1: She never does it just once"
+    },
+    {
+      "rank": 2,
+      "start": "00:01:06.6",
+      "end": "00:01:23.56",
+      "duration_s": 16.96,
+      "label": "twist",
+      "hook": "Second, women will hold a grudge against you for what they did.",
+      "rationale": "Contrarian flip with concrete examples; outrage + recognition.",
+      "title": "She will blame YOU for what she did",
+      "bound_method": "hook-sentence-start (analyst) + gap end",
+      "note": "v2: dropped 9s semantic-fallback lead-in"
+    },
+    {
+      "rank": 3,
+      "start": "00:01:49",
+      "end": "00:02:10",
+      "duration_s": 21,
+      "label": "one-liner",
+      "hook": "Third, don't stay with the woman you don't respect.",
+      "rationale": "Blunt advice + loneliness diagnosis; tag-a-friend energy.",
+      "title": "Don't stay with her if you don't respect her"
+    },
+    {
+      "rank": 4,
+      "start": "00:02:32",
+      "end": "00:02:52",
+      "duration_s": 20,
+      "label": "story",
+      "hook": "Fourth, woman don't respect you, not because what you did, because who she really is, judge",
+      "rationale": "Judge-by-family take; high comment potential.",
+      "title": "Watch how she treats her father first"
+    },
+    {
+      "rank": 5,
+      "start": "00:03:08",
+      "end": "00:03:32",
+      "duration_s": 24,
+      "label": "one-liner",
+      "hook": "because it's not your job to get her to like you. It's her own job to recognize your value.",
+      "rationale": "Most quotable line; self-contained payoff.",
+      "title": "It's NOT your job to make her like you"
+    }
+  ],
+  "source": {
+    "duration": 410,
+    "duration_string": "6:50",
+    "path": "media/raw/1m1bHTyTK3Y/1m1bHTyTK3Y.wav",
+    "title": "If you were my Brother, I\u2019d share 6 Brutal Truths abt Women that you\u2019d need to know",
+    "url": "https://www.youtube.com/watch?v=1m1bHTyTK3Y",
+    "uploader": "The Cool Therapist "
+  },
+  "transcripts": [
+    {
+      "audio16k": "media/work/2026-12-02-1m1bHTyTK3Y/audio16k.wav",
+      "json": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.json",
+      "model": "models/ggml-base.en.bin",
+      "segments": 125,
+      "srt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.srt",
+      "txt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.txt",
+      "vtt": "media/work/2026-12-02-1m1bHTyTK3Y/transcript.vtt",
+      "words": 1285
+    }
+  ]
+}
