@@ -225,3 +225,9 @@ Append newest last. Format per AGENTS.md.
 ## 2026-12-01 — Batch upload: 5 more clips (quota-capped)
 - Uploaded unlisted: Hormozi 02 (aKb1U15jDH4), 03 (gtvdiY2xo5Y), 04 (GiB3F39EHXk), 05 (yM3kxzFmiHI) + Williamson 01 (O8T1Lvyfd04). 2 processed, 3 processing at verify time.
 - Quota day total ~9,650/10,000 (6 uploads + reads). REMAINING for tomorrow: Williamson 02-05.
+
+## 2026-12-01 — Public batch: Williamson 02-04 live, 05 blocked by channel cap
+- Uploaded PUBLIC: 02 y5KYfs54vAc, 03 f7xnm4Bxm7g, 04 sW4LQHr_4SY (all verified). 05 rejected: uploadLimitExceeded — CHANNEL-level daily cap (~10/day on this account), NOT API quota (console still shows headroom).
+- Found user's manual curl upload of clip_02 (luDmBR_kQaw 18:24) -> duplicate live; recommend deleting one in YT Studio.
+- Lesson: two separate ceilings — API quota (100 uploads/day/project) vs channel upload limit (~10/day new accounts, rolling). Batch planner must check both; API console alone misleads.
+- Remaining: Williamson 05 -> retry after channel-limit reset.
