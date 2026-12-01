@@ -22,6 +22,7 @@ import time
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.readonly",  # channel check + status polling
+    "https://www.googleapis.com/auth/youtube.force-ssl",  # comments read
 ]
 CHUNK = 8 * 1024 * 1024
 RETRIABLE = 5

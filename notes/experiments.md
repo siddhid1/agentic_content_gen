@@ -216,3 +216,8 @@ Append newest last. Format per AGENTS.md.
 - Auth: OAuth Desktop-app flow, scopes youtube.upload + youtube.readonly (upload-only scope fails channels.list — fixed). Channel "SD" verified. Test-mode tokens: re-auth weekly until consent screen leaves testing.
 - Upload: clip_01 (15.4s) -> Eq02DEbLKh0 (https://youtu.be/Eq02DEbLKh0), unlisted, 4s wall. Status uploaded/processing at file time. Quota spent: 1600 + ~2 reads.
 - Tooling: scripts/yt_upload.py + youtube-upload skill (.opencode + .agents mirrors). Secrets gitignored.
+
+## 2026-12-01 — Comment pull for zksgMtoEB3Y (yt_comments.py)
+- New script scripts/yt_comments.py: commentThreads.list (100/page) + comments.list per reply thread. Needs youtube.force-ssl scope (upload+readonly insufficient) — added to both scripts, 3rd OAuth round, final scope set.
+- Result: 107 threads + 71 replies -> media/work/2026-11-27-zksgMtoEB3Y/comments.json. Top: "i open this vd instead of doing the work" (736 likes, 18 replies); 16-17hr days awe; book rec; anti-hustle take.
+- Use: future objective viral metrics (comment density/velocity per timestamp region) + audience language mining for titles/hooks.
