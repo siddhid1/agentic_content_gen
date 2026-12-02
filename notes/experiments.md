@@ -282,3 +282,10 @@ Append newest last. Format per AGENTS.md.
 - Orchestrator verification: durations exact (41.06/32.52/87.28), no intra/cross overlaps, corruption zones clean, S49 island text confirmed.
 - Repair discipline observed: 3 garble-excising boundary corrections, 1 repair evaluated-and-rejected (garble cost > dangle cost), rejected-spans list complete (8 spans, reasons).
 - Filed under clips.json/manifest "narrative_generated" (compiler compilations + review timeline preserved for comparison). Editor assembling gen_01..03 with special audio-check flag on the 23.6s two-sentence segment (03:08.72-03:32.32).
+
+## 2026-12-03 — MAJOR FINDING: whisper "corruption" is hallucination, audio is clean
+- Editor's special audio check on gen3 P5 (188.72-212.32): no dead air, no loop residue — wall-to-wall real speech (~9 sentences per YouTube en-orig subs). The two target sentences sit at the span's end (~204.9-212.35). "23.6s/2 sentences" was whisper mis-segmentation.
+- The "junk" span 175.72-188.72 is ALSO real speech per YT subs (father-respect context, on-thesis). base.en hallucinated the loop; the en-orig subs are ground truth for this Hinglish video.
+- Consequence: gen_03 P4->P5 seam opens mid-word (188.72 inside "not" of "she is not respecting you") — narrator revision round 1 dispatched with the evidence (within its max_revisions=2).
+- gen_01/02 assembled clean: 40.32s/31.76s, drift 0.025/0.005, joints verified. gen_03 assembled 87.12s drift 0.049 (tail residue trimmed 5.3ms, "recognize your value" fully audible).
+- Lesson recorded: for Hinglish sources, treat whisper base.en transcripts as suspect in "repetitive" regions — cross-check against en-orig subs before declaring spans unusable.
