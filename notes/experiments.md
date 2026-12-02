@@ -250,3 +250,8 @@ Append newest last. Format per AGENTS.md.
 - Extract (125 segs, 77s) -> analyst (5 verified) -> editor (5 clips, drift ≤0.023s) -> rank2 start fixed to hook (66.6s, 16.97s).
 - Transcript corrupt 00:03:32+ (whisper loop); truths 5-6 unrecoverable with base.en. Back-half re-decode partially clean.
 - Uploads BLOCKED both accounts (uploadLimitExceeded, rolling ~10/day channel cap). 10 clips queued for retry post-reset. SD still owes Williamson-05 too.
+
+## 2026-12-02 — `compiler` agent built (full-context compilations, 1-10)
+- What: `.opencode/agents/compiler.md` + `.agents/agents/compiler.md` (read-only, like analyst). Finds narrative threads (setup->evidence->payoff), outputs ordered 2-5 part specs per compilation, manifest `compilations[]` contract.
+- Supporting changes: ffmpeg-edit §4 concat assembly recipe (both mirrors); editor accepts compiler jobs (concat = assembly, still no effects); AGENTS.md table.
+- Not yet run — first delegation pending (Therapist "6 truths" video is the natural fit).

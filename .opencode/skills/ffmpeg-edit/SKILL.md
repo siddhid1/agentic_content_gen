@@ -42,7 +42,18 @@ ffmpeg -n -ss <start> -to <end> -i in.mp4 -vf "crop=ih*9/16:ih,scale=1080:1920" 
 # Face-tracked / subject-aware crops are FUTURE work.
 ```
 
-### 4. Verify every output (definition of done)
+### 4. Compilation assembly (multi-part compiler jobs)
+
+Cut each part with the IDENTICAL recipe (§2 bounds per part, §3 crop+encode), then join with the concat demuxer (same codec/params throughout, so stream-copy is safe):
+
+```bash
+printf "file 'part_01.mp4'\nfile 'part_02.mp4'\n" > media/work/<job>/comp_01.txt
+ffmpeg -nostdin -n -f concat -safe 0 -i media/work/<job>/comp_01.txt -c copy media/out/<job>/comp_01.mp4
+# Verify: duration ≈ sum of parts; spot-check the joints (last 0.5s / first 0.5s of each seam).
+# If any part used different encode settings, re-encode at join instead: replace -c copy with the §3 codec flags.
+```
+
+### 5. Verify every output (definition of done)
 
 ```bash
 ffprobe -v error -show_entries stream=width,height,duration,codec_name -of default=noprint_wrappers=1 out.mp4

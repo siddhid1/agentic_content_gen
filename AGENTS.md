@@ -117,14 +117,15 @@ Use this to guide experiments. Record answers in `notes/decisions.md`.
 - How is state kept across runs (manifest on disk vs. conversation)?
 - Cost/latency: which steps should run on cheaper/smaller models?
 
-### Agent breakdown (extractor is live; rest are hypotheses)
+### Agent breakdown (extractor + analyst live; compiler new; rest are hypotheses)
 
 | Agent                    | Responsibility                                               | Tools it needs                                    | Status |
 | ------------------------ | ------------------------------------------------------------ | ------------------------------------------------- | ------ |
 | `orchestrator` (primary) | Take a goal, plan, delegate, track manifest                  | read/write, task delegation                       | main session plays this role |
 | `extractor` (sub)        | Audio-first fetch + metadata + transcribe, enforce policy    | bash (yt-dlp, ffmpeg, whisper-cli), write in `media/raw|work`, `projects/` | **live, proven ×2** |
 | `analyst` (sub)          | Mines transcripts for viral/reel-worthy moments, returns ranked clip timestamps (read-only; orchestrator writes manifest) | read-only (transcript JSON/SRT, manifest) | **live — subjective scoring v1** |
-| `editor` (sub)           | Downloads video sections + encodes clips per spec (clipping only: cuts/crops/encodes; subs + fancier edits are future skills) | bash (yt-dlp, ffmpeg, ffprobe), write `media/work`, `media/out`; NO edit tool (reports back, orchestrator files manifest) | **live — clipping only** |
+| `compiler` (sub)         | Builds full-context compilation clips: finds narrative threads, collects serving moments, outputs ordered multi-part specs (1–10 compilations; read-only, orchestrator files) | read-only (transcript JSON/SRT, manifest) | **live — subjective scoring v1** |
+| `editor` (sub)           | Downloads video sections + encodes clips per spec (clipping only + concat assembly for compiler jobs: cuts/crops/encodes/joins; subs + fancier edits are future) | bash (yt-dlp, ffmpeg, ffprobe), write `media/work`, `media/out`; NO edit tool (reports back, orchestrator files manifest) | **live** |
 | `composer` (sub, later)  | Hyperframes-based overlays/titles/captions                   | bash (hyperframes), write                         | hypothesis |
 | `reviewer` (sub)         | Probe outputs, check duration/audio/sync/format against spec | read-only + ffprobe                               | hypothesis |
 
@@ -132,7 +133,7 @@ Use this to guide experiments. Record answers in `notes/decisions.md`.
 
 - `yt-segment-download` — **live.** Audio-first + segment-first yt-dlp conventions and recipes.
 - `whisper-transcribe` — **live.** 16k mono normalize, chunked whisper-cli, `transcribe.log` progress.
-- `ffmpeg-edit` — **live.** Section fetch, accurate trims, 9:16 center crop, review-draft encode, ffprobe verification. (Burn-in, transitions, face-tracked crops = future.)
+- `ffmpeg-edit` — **live.** Section fetch, gap-rule bounds, 9:16 center crop, review-draft encode, ffprobe verification, concat assembly (§4). (Burn-in, transitions, face-tracked crops = future.)
 - `video-probe` — standard ffprobe inspection and summary.
 - `clip-manifest` — manifest schema + validation.
 - `caption-burn` — subtitle generation/burn-in.
