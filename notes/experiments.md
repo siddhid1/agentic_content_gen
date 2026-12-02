@@ -295,3 +295,9 @@ Append newest last. Format per AGENTS.md.
 - Corruption claims RETRACTED for all post-02:52.96 spans (real speech); exclusions now editorial-only with reasons (compassion beat defuses peak; first-two-dates frame shift; 63s analogy balloons; Truth #6 different thread). Truth #6 verified real — supersedes "only 4 truths" premise (comp_03 retitle note now stale, flagged, no action taken).
 - Bonus fixes: P3/P4 seam 02:32.84 -> 02:32.70 (was clipping "Fourth" onset, which P6's "Fifth" enumerates from). C1 hook text noted as whisper paraphrase (subs: "sees you" not "values you") — bounds clean, metadata only.
 - Orchestrator verification: 6 parts sum 88.37 exactly, no overlaps, C2/C3 flush adjacency holds. Revision filed to clips.json/manifest; editor re-assembling gen_03 with snap windows + never-clip rules.
+
+## 2026-12-03 — GENERATE-mode loop complete (therapist): gen_01-03 final
+- gen_03 re-assembled per revision: 88.37s content (audio exact = spec sum), drift 0.0336 (join re-encode per hatch after copy-concat 0.0547), 5/5 joints clean. All narrator snap windows honored: P5 end 189.05 in window, P6 opens on full "My friend" (not mid-word), "Fourth" restored at P3 seam, "value." completes.
+- Full loop exercised: narrator mine -> editor assemble -> editor audio evidence -> narrator revision (1 of 2 rounds) -> re-assembly. The architecture's feedback loop works end to end on a real job.
+- Final state: gen_01 40.32s / gen_02 31.76s / gen_03 88.37s, all 1080x1920, drifts 0.025/0.005/0.034. Compiler set (comp_01-03) preserved for A/B.
+- Probe lesson #3 (editor): -f null energy probes with output-side -ss measure [0, ss+t) — two-stage extract-to-WAV required (already in recipes; re-confirmed).
