@@ -102,5 +102,123 @@
       "title": "It's NOT your job to make her like you",
       "duration_s": 24
     }
-  ]
+  ],
+  "compilations": [
+    {
+      "rank": 1,
+      "title": "She Won't Change \u2014 Patterns Are the Person",
+      "thesis": "Her past behavior predicts her future behavior because habits, not your love, run the show.",
+      "total_duration_s": 68,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:18",
+          "role": "setup",
+          "hook": "Okay, so the first one is women never do something just once."
+        },
+        {
+          "order": 2,
+          "start": "00:00:24",
+          "end": "00:00:35",
+          "role": "evidence",
+          "hook": "Because the real truth is, if she has done something today, she can do that in future"
+        },
+        {
+          "order": 3,
+          "start": "00:01:06",
+          "end": "00:01:24",
+          "role": "evidence",
+          "hook": "Second, women will hold a grudge against you for what they did."
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:53",
+          "role": "payoff",
+          "hook": "Fourth, woman don't respect you, not because what you did, because who she really is, judge"
+        }
+      ],
+      "rationale": "Truth 1 states the rule, habits thesis explains it, truth 2 shows it, truth 4 names its origin. Complete worldview in 68s."
+    },
+    {
+      "rank": 2,
+      "title": "Respect Is the Relationship",
+      "thesis": "If you don't respect her character, loneliness is the only thing keeping you \u2014 and her job is to recognize your value.",
+      "total_duration_s": 59,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:01:49",
+          "end": "00:02:11",
+          "role": "setup",
+          "hook": "Third, don't stay with the woman you don't respect."
+        },
+        {
+          "order": 2,
+          "start": "00:02:20",
+          "end": "00:02:33",
+          "role": "evidence",
+          "hook": "I also respect this girl for her character, for her personality"
+        },
+        {
+          "order": 3,
+          "start": "00:03:08",
+          "end": "00:03:32",
+          "role": "payoff",
+          "hook": "because it's not your job to get her to like you. It's her own job to recognize your value."
+        }
+      ],
+      "rationale": "Diagnoses why men stay, defines respect, lands the most quotable line as payoff."
+    },
+    {
+      "rank": 3,
+      "title": "The 6-Truths Spine in 72 Seconds",
+      "thesis": "All four usable truths back-to-back, ending on the leave rule \u2014 a trailer for the full video.",
+      "total_duration_s": 72,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:14",
+          "role": "setup",
+          "hook": "Okay, so the first one is women never do something just once."
+        },
+        {
+          "order": 2,
+          "start": "00:01:06",
+          "end": "00:01:24",
+          "role": "evidence",
+          "hook": "Second, women will hold a grudge against you for what they did."
+        },
+        {
+          "order": 3,
+          "start": "00:01:49",
+          "end": "00:02:03",
+          "role": "evidence",
+          "hook": "Third, don't stay with the woman you don't respect."
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:53",
+          "role": "evidence",
+          "hook": "Fourth, woman don't respect you, not because what you did, because who she really is, judge"
+        },
+        {
+          "order": 5,
+          "start": "00:04:35",
+          "end": "00:04:40",
+          "role": "payoff",
+          "hook": "If she values you, it is good for you."
+        }
+      ],
+      "rationale": "Every truth headline + sharpest example, capped by the only verified payoff from the corrupt span. Functions as trailer."
+    }
+  ],
+  "compiler": {
+    "agent": "compiler",
+    "scoring": "subjective-v1",
+    "verification": "orchestrator: no in-compilation overlaps, in-bounds, totals match, hooks verbatim; shared-moment flags acknowledged (arcs, not duplicates); C3-P5 5s deliberate (corrupt neighbors)"
+  }
 }

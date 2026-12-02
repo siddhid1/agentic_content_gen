@@ -255,3 +255,8 @@ Append newest last. Format per AGENTS.md.
 - What: `.opencode/agents/compiler.md` + `.agents/agents/compiler.md` (read-only, like analyst). Finds narrative threads (setup->evidence->payoff), outputs ordered 2-5 part specs per compilation, manifest `compilations[]` contract.
 - Supporting changes: ffmpeg-edit §4 concat assembly recipe (both mirrors); editor accepts compiler jobs (concat = assembly, still no effects); AGENTS.md table.
 - Not yet run — first delegation pending (Therapist "6 truths" video is the natural fit).
+
+## 2026-12-02 — Compiler maiden job: 3 compilations assembled (therapist)
+- Extractor -> compiler -> editor chain works. 3 comps (81/69/82s actual vs 68/59/72 spec — gap rule completes sentences, deterministic).
+- Editor judgment verified: rejected tool backward-snap (same 9s lead-in caught before), applied re-encode-at-join hatch where demuxer drift exceeded 0.05 (AAC seam padding, not desync).
+- Corrupt-span compliance held: only verified 275-280 used from 00:03:32+.
