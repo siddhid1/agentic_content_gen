@@ -330,5 +330,145 @@
         }
       ]
     }
-  ]
+  ],
+  "narrative_generated": {
+    "mode": "generate",
+    "run": 1,
+    "video_analysis": {
+      "main_topic": "A 'brother-to-brother' talk delivering numbered 'brutal truths' about women's behavior in romantic relationships \u2014 confrontational, pseudo-therapeutic listicle in Hinglish.",
+      "central_message": "Judge a woman by her consistent behavior, not by your hope that extra love will change her; never stay where there is no respect or where you are not valued.",
+      "corruption_refinement": "Loop starts 02:52.96 (S46-S48), earlier than nominal 03:32; S49 (03:08.72-03:32.32) is a clean island; junk 03:32.32-04:35.32 and 04:40.32-end; verified island 04:35.32-04:40.32."
+    },
+    "compilations": [
+      {
+        "rank": 1,
+        "title": "Never Just Once",
+        "structure": "A \u2014 Hook > Evidence > Explanation > Counterargument > Payoff (nonlinear closer: 00:51.96 -> 04:35.32, flagged)",
+        "total_duration_s": 41.06,
+        "parts": [
+          {
+            "order": 1,
+            "start": "00:00:00",
+            "end": "00:00:04.42",
+            "role": "hook"
+          },
+          {
+            "order": 2,
+            "start": "00:00:07.28",
+            "end": "00:00:17.36",
+            "role": "evidence"
+          },
+          {
+            "order": 3,
+            "start": "00:00:24",
+            "end": "00:00:34.52",
+            "role": "explanation"
+          },
+          {
+            "order": 4,
+            "start": "00:00:40.92",
+            "end": "00:00:51.96",
+            "role": "counterargument"
+          },
+          {
+            "order": 5,
+            "start": "00:04:35.32",
+            "end": "00:04:40.32",
+            "role": "resolution"
+          }
+        ],
+        "coherence": 0.88,
+        "transitions_min": 0.78
+      },
+      {
+        "rank": 2,
+        "title": "She Never Says Sorry",
+        "structure": "B-variant \u2014 Problem > Evidence > Daily example > Rhetorical punchline",
+        "total_duration_s": 32.52,
+        "parts": [
+          {
+            "order": 1,
+            "start": "00:01:06.6",
+            "end": "00:01:15.2",
+            "role": "problem"
+          },
+          {
+            "order": 2,
+            "start": "00:01:15.2",
+            "end": "00:01:23.36",
+            "role": "evidence"
+          },
+          {
+            "order": 3,
+            "start": "00:01:33.52",
+            "end": "00:01:49.28",
+            "role": "conclusion"
+          }
+        ],
+        "coherence": 0.84,
+        "transitions_min": 0.82
+      },
+      {
+        "rank": 3,
+        "title": "Don't Stay Without Respect",
+        "structure": "B \u2014 Directive > Diagnosis > Contrast > Conditioning > Resolution",
+        "total_duration_s": 87.28,
+        "parts": [
+          {
+            "order": 1,
+            "start": "00:01:49.28",
+            "end": "00:01:53.32",
+            "role": "hook"
+          },
+          {
+            "order": 2,
+            "start": "00:01:53.32",
+            "end": "00:02:10.96",
+            "role": "problem"
+          },
+          {
+            "order": 3,
+            "start": "00:02:10.96",
+            "end": "00:02:32.84",
+            "role": "revelation"
+          },
+          {
+            "order": 4,
+            "start": "00:02:32.84",
+            "end": "00:02:52.96",
+            "role": "explanation"
+          },
+          {
+            "order": 5,
+            "start": "00:03:08.72",
+            "end": "00:03:32.32",
+            "role": "resolution"
+          }
+        ],
+        "coherence": 0.85,
+        "transitions_min": 0.74
+      }
+    ],
+    "rejected_spans": [
+      "00:00:04.42-00:00:07.28 garbled Hindi restatement",
+      "00:00:17.36-00:00:24 garbled Hindi quotes",
+      "00:00:34.52-00:00:40.92 garbled change-her fantasy (repair evaluated, rejected: garble > dangle)",
+      "00:00:50.96-00:01:06.6 channel filler",
+      "00:01:23.36-00:01:33.52 dense-garble aside",
+      "00:02:52.96-00:03:08.72 repetition loop S46-S48",
+      "00:03:32.32-00:04:35.32 corrupt junk",
+      "00:04:40.32-end corrupt junk"
+    ],
+    "editor_flags": [
+      "VERIFY AUDIO 03:08.72-03:32.32 (C3 part 5): 23.6s segment carrying two sentences \u2014 check for dead air/loop residue at head or tail; tighten silence ONLY, never truncate \"recognize your value\"",
+      "C1 part 5 (04:35.32-04:40.32) exact island \u2014 DO NOT EXTEND past 04:40.32"
+    ],
+    "validation": {
+      "boundary": "PASS",
+      "transitions": "PASS (11 scored, all >=0.74)",
+      "context": "PASS",
+      "coherence": "PASS",
+      "final": "APPROVED"
+    }
+  }
 }

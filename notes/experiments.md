@@ -275,3 +275,10 @@ Append newest last. Format per AGENTS.md.
 ## 2026-12-02 — Narrator GENERATE mode added (both mirrors)
 - Change: narrator now has two modes. REVIEW (default, unchanged) gates analyst/compiler output. GENERATE (mode: generate) reads the transcript alone and constructs compilations itself — Stage 0 moment mining (threads from its own context model, 2-5 parts each, punchy-but-unpunchy-serving moments excluded), then the same boundary/transition/sequencing/validation discipline.
 - Rationale: user wants narrative-first compilation straight from the transcript, without compiler candidates as input. Existing stages untouched; review mode fully backward compatible.
+
+## 2026-12-03 — Narrator GENERATE mode maiden run (therapist, unanchored)
+- Mode: generate, no access to compiler/analyst outputs. 3 compilations built straight from transcript: C1 "Never Just Once" 41.1s (A-structure, nonlinear island closer), C2 "She Never Says Sorry" 32.5s, C3 "Don't Stay Without Respect" 87.3s. 11 transitions scored, all >=0.74, APPROVED. The three tile the clean region with zero overlap.
+- BONUS FINDING: corruption loop starts 02:52.96 (S46-S48), not 03:32 — refined clean map: [0,172.96] + S49 island [188.72,212.32] + verified island [275.32,280.32].
+- Orchestrator verification: durations exact (41.06/32.52/87.28), no intra/cross overlaps, corruption zones clean, S49 island text confirmed.
+- Repair discipline observed: 3 garble-excising boundary corrections, 1 repair evaluated-and-rejected (garble cost > dangle cost), rejected-spans list complete (8 spans, reasons).
+- Filed under clips.json/manifest "narrative_generated" (compiler compilations + review timeline preserved for comparison). Editor assembling gen_01..03 with special audio-check flag on the 23.6s two-sentence segment (03:08.72-03:32.32).
