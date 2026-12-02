@@ -173,7 +173,7 @@
     },
     {
       "rank": 3,
-      "title": "The 6-Truths Spine in 72 Seconds",
+      "title": "4 Brutal Truths in 80 Seconds",
       "thesis": "All four usable truths back-to-back, ending on the leave rule \u2014 a trailer for the full video.",
       "total_duration_s": 72,
       "parts": [
@@ -213,12 +213,122 @@
           "hook": "If she values you, it is good for you."
         }
       ],
-      "rationale": "Every truth headline + sharpest example, capped by the only verified payoff from the corrupt span. Functions as trailer."
+      "rationale": "Every truth headline + sharpest example, capped by the only verified payoff from the corrupt span. Functions as trailer.",
+      "retitled_from": "The 6-Truths Spine in 72 Seconds (narrator: overclaims, only 4 usable truths)"
     }
   ],
   "compiler": {
     "agent": "compiler",
     "scoring": "subjective-v1",
     "verification": "orchestrator: no in-compilation overlaps, in-bounds, totals match, hooks verbatim; shared-moment flags acknowledged (arcs, not duplicates); C3-P5 5s deliberate (corrupt neighbors)"
-  }
+  },
+  "narrator": {
+    "agent": "narrator",
+    "run": 1,
+    "scoring": "subjective-v1",
+    "min_transition_score": 0.7,
+    "max_revisions": 2,
+    "verdict": "APPROVED all 3 (comp_03 primary); 2 critical end-fixes + 1 start-fix accepted; 1 override (C2-P2 start kept: garble cost > dangle cost)",
+    "retitle": "comp_03 6-Truths overclaims (4 usable) \u2014 suggest 4 Brutal Truths in 80 Seconds",
+    "outcome": "APPROVED comp_03 primary; C2-P2 start override held; micro-align clamps accepted; filed + assembled"
+  },
+  "timeline": [
+    {
+      "rank": 1,
+      "title": "She Won't Change \u2014 Patterns Are the Person",
+      "thesis": "Past behavior predicts future behavior; habits, not love, run the show.",
+      "total_duration_s": 64.7,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:17",
+          "role": "setup"
+        },
+        {
+          "order": 2,
+          "start": "00:00:24",
+          "end": "00:00:34",
+          "role": "evidence"
+        },
+        {
+          "order": 3,
+          "start": "00:01:06",
+          "end": "00:01:23",
+          "role": "example"
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:52",
+          "role": "payoff"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Respect Is the Relationship",
+      "thesis": "If you don't respect her character, loneliness is the only thing keeping you.",
+      "total_duration_s": 63.6,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:01:49",
+          "end": "00:02:10",
+          "role": "problem"
+        },
+        {
+          "order": 2,
+          "start": "00:02:20",
+          "end": "00:02:32",
+          "role": "explanation",
+          "note": "orchestrator override: narrator suggested 02:14 start for antecedent, rejected \u2014 6s garbled Hinglish worse than mild also-dangle"
+        },
+        {
+          "order": 3,
+          "start": "00:03:08",
+          "end": "00:03:32",
+          "role": "conclusion"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "The 6-Truths Spine in 72 Seconds",
+      "thesis": "All four usable truths back-to-back, ending on the leave rule \u2014 trailer for the full video.",
+      "total_duration_s": 81.2,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:17",
+          "role": "setup"
+        },
+        {
+          "order": 2,
+          "start": "00:01:06",
+          "end": "00:01:23",
+          "role": "explanation"
+        },
+        {
+          "order": 3,
+          "start": "00:01:49",
+          "end": "00:02:10",
+          "role": "problem"
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:52",
+          "role": "example"
+        },
+        {
+          "order": 5,
+          "start": "00:04:35",
+          "end": "00:04:40",
+          "role": "resolution"
+        }
+      ]
+    }
+  ]
 }

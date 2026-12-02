@@ -1,8 +1,14 @@
 {
   "edits": [
     {
+      "type": "narrator_review",
+      "agent": "narrator",
+      "run": 1,
+      "verdict": "APPROVED all 3 (comp_03 primary)"
+    },
+    {
       "type": "bound_snap",
-      "tool": "scripts/snap_bounds.py (gap rule)"
+      "tool": "scripts/snap_bounds.py (gap rule, clamped in narrator bounds)"
     },
     {
       "type": "crop",
@@ -17,7 +23,7 @@
     },
     {
       "type": "concat",
-      "method": "demuxer -c copy (comp_01); concat-filter re-encode (comp_02/03, drift-triggered per skill hatch)"
+      "method": "demuxer -c copy (comp_02); concat-filter re-encode (comp_01/03, drift-triggered)"
     }
   ],
   "job_id": "2026-12-02-1m1bHTyTK3Y",
@@ -25,26 +31,27 @@
     {
       "path": "media/out/2026-12-02-1m1bHTyTK3Y/comp_01.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 81.49,
-      "av_drift_s": 0.041,
-      "size_mb": 35.2,
+      "approx_duration_s": 61.77,
+      "av_drift_s": 0.034,
+      "size_mb": 27.8,
       "title": "She Won't Change \u2014 Patterns Are the Person"
     },
     {
       "path": "media/out/2026-12-02-1m1bHTyTK3Y/comp_02.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 68.9,
-      "av_drift_s": 0.03,
-      "size_mb": 32.7,
+      "approx_duration_s": 56.22,
+      "av_drift_s": 0.031,
+      "size_mb": 26.6,
       "title": "Respect Is the Relationship"
     },
     {
       "path": "media/out/2026-12-02-1m1bHTyTK3Y/comp_03.mp4",
       "spec": "1080x1920, h264, aac",
-      "approx_duration_s": 82.33,
+      "approx_duration_s": 78.6,
       "av_drift_s": 0.033,
-      "size_mb": 38.0,
-      "title": "The 6-Truths Spine in 72 Seconds"
+      "size_mb": 36.5,
+      "title": "4 Brutal Truths in 80 Seconds",
+      "note": "retitled per narrator: 6-Truths overclaims (only 4 usable)"
     }
   ],
   "segments": [
@@ -232,6 +239,105 @@
         }
       ],
       "rationale": "Every truth headline + sharpest example, capped by the only verified payoff from the corrupt span. Functions as trailer."
+    }
+  ],
+  "timeline": [
+    {
+      "rank": 1,
+      "title": "She Won't Change \u2014 Patterns Are the Person",
+      "thesis": "Past behavior predicts future behavior; habits, not love, run the show.",
+      "total_duration_s": 64.7,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:17",
+          "role": "setup"
+        },
+        {
+          "order": 2,
+          "start": "00:00:24",
+          "end": "00:00:34",
+          "role": "evidence"
+        },
+        {
+          "order": 3,
+          "start": "00:01:06",
+          "end": "00:01:23",
+          "role": "example"
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:52",
+          "role": "payoff"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Respect Is the Relationship",
+      "thesis": "If you don't respect her character, loneliness is the only thing keeping you.",
+      "total_duration_s": 63.6,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:01:49",
+          "end": "00:02:10",
+          "role": "problem"
+        },
+        {
+          "order": 2,
+          "start": "00:02:20",
+          "end": "00:02:32",
+          "role": "explanation",
+          "note": "orchestrator override: narrator suggested 02:14 start for antecedent, rejected \u2014 6s garbled Hinglish worse than mild also-dangle"
+        },
+        {
+          "order": 3,
+          "start": "00:03:08",
+          "end": "00:03:32",
+          "role": "conclusion"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "The 6-Truths Spine in 72 Seconds",
+      "thesis": "All four usable truths back-to-back, ending on the leave rule \u2014 trailer for the full video.",
+      "total_duration_s": 81.2,
+      "parts": [
+        {
+          "order": 1,
+          "start": "00:00:00",
+          "end": "00:00:17",
+          "role": "setup"
+        },
+        {
+          "order": 2,
+          "start": "00:01:06",
+          "end": "00:01:23",
+          "role": "explanation"
+        },
+        {
+          "order": 3,
+          "start": "00:01:49",
+          "end": "00:02:10",
+          "role": "problem"
+        },
+        {
+          "order": 4,
+          "start": "00:02:32",
+          "end": "00:02:52",
+          "role": "example"
+        },
+        {
+          "order": 5,
+          "start": "00:04:35",
+          "end": "00:04:40",
+          "role": "resolution"
+        }
+      ]
     }
   ]
 }

@@ -266,3 +266,8 @@ Append newest last. Format per AGENTS.md.
 - Output: video_analysis/compilation/selected_moments (original+corrected timestamps)/transitions/rejected_moments/final_sequence/validation contract; orchestrator files, editor executes unchanged.
 - Deviations from spec (only where it touched existing code): prompt-agent not coded agent (no provider abstractions exist); scores subjective v1; validation = contract + orchestrator mechanical checks; tests = golden-set human review.
 - No existing files modified except AGENTS.md row + this log.
+
+## 2026-12-02 — Narrator maiden run + re-cut complete (therapist comps)
+- Narrator reviewed 3 compilations: APPROVED all, comp_03 primary. 2 critical end-fixes (C3-P1 triplet, C3-P3 dangling Why?), 1 start repair (C2-P2, overridden: garble cost > dangle cost), hygiene trims, corrupt-span exclusion held.
+- Editor re-cut to corrected bounds: 9/9 joints clean, drift ≤0.034, C2-P2 override respected, 275-280 island exact. Skill §4 re-encode hatch used for 2 joins.
+- Retitled comp_03 per narrator (6-Truths -> 4 Brutal Truths; only 4 usable). Filed timeline + outputs; pushed.
