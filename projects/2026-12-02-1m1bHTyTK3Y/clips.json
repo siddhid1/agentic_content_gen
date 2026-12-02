@@ -337,7 +337,7 @@
     "video_analysis": {
       "main_topic": "A 'brother-to-brother' talk delivering numbered 'brutal truths' about women's behavior in romantic relationships \u2014 confrontational, pseudo-therapeutic listicle in Hinglish.",
       "central_message": "Judge a woman by her consistent behavior, not by your hope that extra love will change her; never stay where there is no respect or where you are not valued.",
-      "corruption_refinement": "Loop starts 02:52.96 (S46-S48), earlier than nominal 03:32; S49 (03:08.72-03:32.32) is a clean island; junk 03:32.32-04:35.32 and 04:40.32-end; verified island 04:35.32-04:40.32."
+      "corruption_refinement": "RETRACTED loop/junk claims for [02:52.96,04:35.32] and [04:40.32,end]: real speech per en-orig subs (whisper hallucination). Truth #6 verified real. Corruption claims stand only pre-02:52.96 (garble/filler, whisper cross-verified accurate there)."
     },
     "compilations": [
       {
@@ -411,8 +411,8 @@
       {
         "rank": 3,
         "title": "Don't Stay Without Respect",
-        "structure": "B \u2014 Directive > Diagnosis > Contrast > Conditioning > Resolution",
-        "total_duration_s": 87.28,
+        "structure": "B - Directive > Diagnosis > Contrast > Claim > Evidence > Resolution",
+        "total_duration_s": 88.37,
         "parts": [
           {
             "order": 1,
@@ -429,24 +429,33 @@
           {
             "order": 3,
             "start": "00:02:10.96",
-            "end": "00:02:32.84",
-            "role": "revelation"
+            "end": "00:02:32.70",
+            "role": "revelation",
+            "note": "end fixed -0.14s: 02:32.84 clipped 60ms off Fourth onset"
           },
           {
             "order": 4,
-            "start": "00:02:32.84",
+            "start": "00:02:32.70",
             "end": "00:02:52.96",
             "role": "explanation"
           },
           {
             "order": 5,
-            "start": "00:03:08.72",
-            "end": "00:03:32.32",
-            "role": "resolution"
+            "start": "00:02:52.96",
+            "end": "00:03:09.05",
+            "role": "evidence",
+            "note": "REVISED: butt-joins P4 at 872ms post-boyfriend pause; father-respect span (whisper-hallucinated, subs-verified real). P4+P5 may cut as ONE span 02:32.70-03:09.05"
+          },
+          {
+            "order": 6,
+            "start": "00:03:23.80",
+            "end": "00:03:32.40",
+            "role": "resolution",
+            "note": "NEW: carved at real My-friend onset 03:23.92; old end shaved 29ms off value - fixed. Snap windows: P5 end [03:09.00,03:09.15] never clip you/Because; P6 start [03:23.72,03:23.90]; P6 end [03:32.40,03:33.15]"
           }
         ],
-        "coherence": 0.85,
-        "transitions_min": 0.74
+        "coherence": 0.88,
+        "transitions_min": 0.8
       }
     ],
     "rejected_spans": [
@@ -460,15 +469,18 @@
       "00:04:40.32-end corrupt junk"
     ],
     "editor_flags": [
-      "VERIFY AUDIO 03:08.72-03:32.32 (C3 part 5): 23.6s segment carrying two sentences \u2014 check for dead air/loop residue at head or tail; tighten silence ONLY, never truncate \"recognize your value\"",
-      "C1 part 5 (04:35.32-04:40.32) exact island \u2014 DO NOT EXTEND past 04:40.32"
+      "P5 end snap [03:09.00,03:09.15] - never clip you/Because",
+      "P6 start snap [03:23.72,03:23.90] - My onset 03:23.92",
+      "P6 end [03:32.40,03:33.15] - value completes 03:32.35",
+      "P4+P5 preferred as single continuous cut 02:32.70-03:09.05"
     ],
     "validation": {
       "boundary": "PASS",
       "transitions": "PASS (11 scored, all >=0.74)",
       "context": "PASS",
       "coherence": "PASS",
-      "final": "APPROVED"
-    }
+      "final": "APPROVED (revision round 1: C3 weakest seam 0.74 -> 0.95; C1/C2 stand)"
+    },
+    "revision_round": 1
   }
 }

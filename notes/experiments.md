@@ -289,3 +289,9 @@ Append newest last. Format per AGENTS.md.
 - Consequence: gen_03 P4->P5 seam opens mid-word (188.72 inside "not" of "she is not respecting you") — narrator revision round 1 dispatched with the evidence (within its max_revisions=2).
 - gen_01/02 assembled clean: 40.32s/31.76s, drift 0.025/0.005, joints verified. gen_03 assembled 87.12s drift 0.049 (tail residue trimmed 5.3ms, "recognize your value" fully audible).
 - Lesson recorded: for Hinglish sources, treat whisper base.en transcripts as suspect in "repetitive" regions — cross-check against en-orig subs before declaring spans unusable.
+
+## 2026-12-03 — Narrator revision round 1 (gen_03) filed; editor re-assembling
+- Narrator used the editor's sub-verified evidence directly (read en-orig word timings itself): P5 revised to 02:52.96-03:09.05 (father-respect evidence, butt-joins P4 at the real 872ms pause, may cut as one span), payoff carved to new P6 03:23.80-03:32.40 at the TRUE onset (203.9 estimate would have clipped "friend"; old end shaved 29ms off "value"). Weakest seam 0.74 -> 0.95; new P5->P6 0.80. C3 total 88.37s, coherence 0.85 -> 0.88.
+- Corruption claims RETRACTED for all post-02:52.96 spans (real speech); exclusions now editorial-only with reasons (compassion beat defuses peak; first-two-dates frame shift; 63s analogy balloons; Truth #6 different thread). Truth #6 verified real — supersedes "only 4 truths" premise (comp_03 retitle note now stale, flagged, no action taken).
+- Bonus fixes: P3/P4 seam 02:32.84 -> 02:32.70 (was clipping "Fourth" onset, which P6's "Fifth" enumerates from). C1 hook text noted as whisper paraphrase (subs: "sees you" not "values you") — bounds clean, metadata only.
+- Orchestrator verification: 6 parts sum 88.37 exactly, no overlaps, C2/C3 flush adjacency holds. Revision filed to clips.json/manifest; editor re-assembling gen_03 with snap windows + never-clip rules.
