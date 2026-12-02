@@ -260,3 +260,9 @@ Append newest last. Format per AGENTS.md.
 - Extractor -> compiler -> editor chain works. 3 comps (81/69/82s actual vs 68/59/72 spec — gap rule completes sentences, deterministic).
 - Editor judgment verified: rejected tool backward-snap (same 9s lead-in caught before), applied re-encode-at-join hatch where demuxer drift exceeded 0.05 (AAC seam padding, not desync).
 - Corrupt-span compliance held: only verified 275-280 used from 00:03:32+.
+
+## 2026-12-01 — `narrator` agent built (Narrative & Continuity, per spec)
+- What: `.opencode/agents/narrator.md` + `.agents/agents/narrator.md` (read-only). 7 stages: context model -> clip analysis (12-role taxonomy + dependencies) -> boundary correction -> transition scoring (0-1, configurable thresholds, 10-class relationships) -> bounded repair (6-step priority, max_revisions) -> sequencing (structures A-E, nonlinear allowed+flagged) -> 10-check whole-compilation validation.
+- Output: video_analysis/compilation/selected_moments (original+corrected timestamps)/transitions/rejected_moments/final_sequence/validation contract; orchestrator files, editor executes unchanged.
+- Deviations from spec (only where it touched existing code): prompt-agent not coded agent (no provider abstractions exist); scores subjective v1; validation = contract + orchestrator mechanical checks; tests = golden-set human review.
+- No existing files modified except AGENTS.md row + this log.
