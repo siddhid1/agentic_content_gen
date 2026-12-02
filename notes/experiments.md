@@ -271,3 +271,7 @@ Append newest last. Format per AGENTS.md.
 - Narrator reviewed 3 compilations: APPROVED all, comp_03 primary. 2 critical end-fixes (C3-P1 triplet, C3-P3 dangling Why?), 1 start repair (C2-P2, overridden: garble cost > dangle cost), hygiene trims, corrupt-span exclusion held.
 - Editor re-cut to corrected bounds: 9/9 joints clean, drift ≤0.034, C2-P2 override respected, 275-280 island exact. Skill §4 re-encode hatch used for 2 joins.
 - Retitled comp_03 per narrator (6-Truths -> 4 Brutal Truths; only 4 usable). Filed timeline + outputs; pushed.
+
+## 2026-12-02 — Narrator GENERATE mode added (both mirrors)
+- Change: narrator now has two modes. REVIEW (default, unchanged) gates analyst/compiler output. GENERATE (mode: generate) reads the transcript alone and constructs compilations itself — Stage 0 moment mining (threads from its own context model, 2-5 parts each, punchy-but-unpunchy-serving moments excluded), then the same boundary/transition/sequencing/validation discipline.
+- Rationale: user wants narrative-first compilation straight from the transcript, without compiler candidates as input. Existing stages untouched; review mode fully backward compatible.
